@@ -1,7 +1,5 @@
 # Unidad 4: Sistemas de ecuaciones lineales
 
----
-
 ## 1. Rouché-Frobenius
 
 ### ¿Cómo se escribe un sistema $n \times m$ en forma matricial?
@@ -123,26 +121,6 @@ $$x_n = \frac{a_{nm}}{a_{nn}}, \qquad x_i = \frac{a_{im} - \displaystyle\sum_{j=
 - **Ventajas:** es el algoritmo directo más básico y requiere menos operaciones que Gauss-Jordan para un único sistema.
 - **Limitaciones:** resuelve un único vector de términos independientes a la vez; falla ante un pivote nulo (requiere intercambio de filas) y pierde precisión si el pivote es muy pequeño.
 
-### Ejemplo
-Resolver:
-$$\begin{cases}
-2x_1 - 2x_2 + 5x_3 = 13 \\
-2x_1 + 3x_2 + 4x_3 = 20 \\
-3x_1 - x_2 + 3x_3 = 10
-\end{cases}$$
-
-Eliminación hacia adelante sobre la matriz ampliada:
-$$\begin{bmatrix} 2 & -2 & 5 & 13 \\ 2 & 3 & 4 & 20 \\ 3 & -1 & 3 & 10 \end{bmatrix}
-\xrightarrow{\substack{E_2 - \frac{2}{2}E_1 \\ E_3 - \frac{3}{2}E_1}}
-\begin{bmatrix} 2 & -2 & 5 & 13 \\ 0 & 5 & -1 & 7 \\ 0 & 2 & -4{,}5 & -9{,}5 \end{bmatrix}
-\xrightarrow{E_3 - \frac{2}{5}E_2}
-\begin{bmatrix} 2 & -2 & 5 & 13 \\ 0 & 5 & -1 & 7 \\ 0 & 0 & -4{,}1 & -12{,}3 \end{bmatrix}$$
-
-Sustitución inversa:
-- $-4{,}1\, x_3 = -12{,}3 \implies x_3 = 3$
-- $5\, x_2 - 1(3) = 7 \implies x_2 = 2$
-- $2\, x_1 - 2(2) + 5(3) = 13 \implies x_1 = 1$
-
 ---
 
 ## 4. Gauss-Jordan
@@ -205,21 +183,6 @@ $$x_i = \frac{b_i - \displaystyle\sum_{j=1}^{i-1} a_{ij} x_j - \displaystyle\sum
 ### ¿Qué ventajas y limitaciones tiene?
 - **Ventajas:** adecuado para sistemas con **centenares de ecuaciones** (reduce operaciones y propagación de redondeos) y muy eficiente en memoria y tiempo para **matrices dispersas** (alto porcentaje de ceros).
 - **Limitaciones:** **no siempre converge** o puede hacerlo muy lentamente, y requiere que ningún elemento diagonal sea nulo ($a_{ii} \neq 0$, de lo contrario hay que reordenar las ecuaciones).
-
-### Ejemplo
-Resolver por Gauss-Seidel con cota $E \le 0{,}02$:
-$$\begin{cases}
-2x_1 + 10x_2 + x_3 = 51 \\
-x_1 + 2x_2 + 10x_3 = 61 \\
-10x_1 + x_2 + 2x_3 = 44
-\end{cases}$$
-
-Identificando la incógnita dominante en cada ecuación ($x_2$ en la 1ª, $x_3$ en la 2ª, $x_1$ en la 3ª — que al reordenar filas forma una matriz diagonalmente dominante: $|10| > |1| + |2| = 3$ en todas las filas), se cumple la condición suficiente de convergencia. Partiendo de $XO = (0, 0, 0)$:
-
-- **Iteración 1:** $2(0) + 10x_2 + 0 = 51 \implies x_2 = 5{,}1$; $0 + 2(5{,}1) + 10x_3 = 61 \implies x_3 = 5{,}08$; $10x_1 + 5{,}1 + 2(5{,}08) = 44 \implies x_1 = 2{,}874$.
-- **Iteración 2:** $2(2{,}874) + 10x_2 + 5{,}08 = 51 \implies x_2 = 4{,}0172$; $2{,}874 + 2(4{,}0172) + 10x_3 = 61 \implies x_3 = 5{,}00916$; $10x_1 + 4{,}0172 + 2(5{,}00916) = 44 \implies x_1 = 2{,}996448$.
-- **Iteración 3:** $x_1 = 2{,}999941296$, $x_2 = 3{,}999794400$, $x_3 = 5{,}000396320$. Todas las diferencias respecto de la iteración 2 son menores que $E = 0{,}02$, por lo que se detiene (la solución exacta es $x_1 = 3, x_2 = 4, x_3 = 5$).
-
 ---
 
 ## 6. Factorización LU

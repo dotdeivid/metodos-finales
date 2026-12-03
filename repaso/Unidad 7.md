@@ -1,7 +1,5 @@
 # Unidad 7: Ecuaciones diferenciales ordinarias
 
----
-
 ## 1. Ecuaciones diferenciales ordinarias: definiciones básicas
 
 ### ¿Qué es una ecuación diferencial ordinaria (EDO) y qué es su orden?

@@ -1,9 +1,5 @@
 # Unidad 6: Derivación e Integración Numérica
 
-> Resumen basado en [3_Diferenciación numérica.pdf](file:///Users/deivid/Documents/Documentos/Facultad/Métodos/Finales/Unidad%205%20y%206_Teor%C3%ADa/3_Diferenciaci%C3%B3n%20num%C3%A9rica.pdf), [4_Integración_numérica (1).pdf](file:///Users/deivid/Documents/Documentos/Facultad/Métodos/Finales/Unidad%205%20y%206_Teor%C3%ADa/4_Integraci%C3%B3n_num%C3%A9rica%20%281%29.pdf) y [5_Integración_numérica(2).pdf](file:///Users/deivid/Documents/Documentos/Facultad/Métodos/Finales/Unidad%205%20y%206_Teor%C3%ADa/5_Integraci%C3%B3n_num%C3%A9rica%282%29.pdf).
-
----
-
 ## 1. Diferenciación numérica
 
 ### ¿Qué se evalúa y a partir de qué datos?

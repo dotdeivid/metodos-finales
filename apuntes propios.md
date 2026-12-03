@@ -1,9 +1,13 @@
 * Que es una variable dependiente?
 * Que es una variable independiente?
+* Que es una ecuacion linealmente independiente?
+* Que es una ecuacion linealmente dependiente?
 * Que es una raíz de una ecuación?
 * Que es interpolación?
 * Que es integración?
 * Que es una ecuación diferencial ordinaria? Que significa cada palabra?
+* Que es una solucion trivial?
+* Que es una solucion no trivial?
 
 Los numeros reales o complejos son concebidos como fracciones decimales infinitas, por lo tanto se producen situaciones que generan diferencias o errores entre los resultados verdaderos y los obtenidos, cuando se lo quiere representar en algun sistema computacional. Ya sea por limitaciones del hardware. Por ejemplo L = 2πR
 

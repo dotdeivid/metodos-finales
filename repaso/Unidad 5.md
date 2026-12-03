@@ -213,13 +213,6 @@ $$L_{-1} = -\frac{u(u-1)(u-2)}{6}, \quad L_0 = \frac{(u+1)(u-1)(u-2)}{2}, \quad 
 - **Ventajas:** apta para tablas **no equidistantes**, no requiere tabla de diferencias y tiene estructura simétrica fácil de programar.
 - **Limitaciones:** todos los términos tienen el mismo grado $n$; solo brinda una cota global del error (no término a término); agregar un nuevo punto obliga a **rehacer todo el cálculo**.
 
-### Ejemplo
-Dada la tabla no equidistante $(1, 2)$, $(3, 4)$ y $(6, 1)$, estimar $P_2(4)$:
-
-$$P_2(4) = 2\cdot\frac{(4-3)(4-6)}{(1-3)(1-6)} + 4\cdot\frac{(4-1)(4-6)}{(3-1)(3-6)} + 1\cdot\frac{(4-1)(4-3)}{(6-1)(6-3)}$$
-
-$$P_2(4) = 2\cdot\frac{-2}{10} + 4\cdot\frac{-6}{-6} + 1\cdot\frac{3}{15} = -0{,}4 + 4 + 0{,}2 = 3{,}8$$
-
 ---
 
 ## 7. Interpolación parabólica progresiva
@@ -272,18 +265,3 @@ $$x = f^{(-1)}(y)$$
 
 ### ¿Por qué se deben usar fórmulas para valores no equidistantes?
 Aunque $x$ sea equidistante en la tabla original, los valores de $y = f(x)$ en general **no son equidistantes** (salvo en funciones lineales). Al tomar $y$ como variable independiente, la nueva tabla tiene abscisas no equidistantes y exige métodos como **Lagrange** o **Interpolación Parabólica Progresiva**.
-
-### Ejemplo
-Tabla de $y = x^2$ con $x$ equidistante:
-
-| $x$ | $1$ | $2$ | $3$ |
-| :---: | :---: | :---: | :---: |
-| $y$ | $1$ | $4$ | $9$ |
-
-Se busca $x$ para $y = 5$ (exacto: $\sqrt{5} \approx 2{,}2361$).
-1. Intercambiando $x$ e $y$, los nodos $(y_i, x_i)$ son $(1, 1)$, $(4, 2)$ y $(9, 3)$ ($y$ no equidistante: $4 - 1 = 3 \neq 9 - 4 = 5$).
-2. Aplicando **Lagrange** en $y = 5$:
-
-$$x(5) \approx 1\cdot\frac{(5-4)(5-9)}{(1-4)(1-9)} + 2\cdot\frac{(5-1)(5-9)}{(4-1)(4-9)} + 3\cdot\frac{(5-1)(5-4)}{(9-1)(9-4)}$$
-
-$$x(5) \approx \frac{-4}{24} + 2\cdot\frac{-16}{-15} + 3\cdot\frac{4}{40} = -\frac{1}{6} + \frac{32}{15} + \frac{3}{10} = \frac{34}{15} \approx 2{,}2667$$
