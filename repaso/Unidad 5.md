@@ -9,8 +9,13 @@ Dados $n+1$ valores $y_0; y_1; \dots; y_n$ de $f(x)$ para abscisas distintas $x_
 > **Teorema fundamental:** Dados $n+1$ puntos $A_0(x_0, y_0), A_1(x_1, y_1), \dots, A_n(x_n, y_n)$ con **abscisas distintas**, existe un **único polinomio** $P_n(x)$ de grado **a lo sumo $n$** que pasa por todos esos puntos.
 
 - **Casos particulares:** por $2$ puntos pasa una única **recta** (grado $1$), por $3$ puntos una única **parábola** (grado $2$) y por $4$ puntos una única **parábola cúbica** (grado $3$).
+
+![Casos particulares de interpolación polinomial (pág. 6)](../imagenes/u5_casos_particulares_pag6-06.png)
+
 - **Por qué es único:** $P_n(x) = c_0 + c_1 x + \dots + c_n x^n$ tiene $n+1$ coeficientes; al imponer $P_n(x_i) = y_i$ ($i = 0, \dots, n$), se obtiene un sistema lineal con matriz de Vandermonde no singular (por ser todos los $x_i$ distintos), lo que garantiza solución única.
 - **Interpretación gráfica (Figura 7.1):** $P_n(x)$ pasa exactamente por $A_0, A_1, \dots, A_n$ sobre $[x_0; x_n]$, asignando a cualquier $x \in [x_0; x_n]$ el valor aproximado $y \approx P_n(x)$.
+
+![Interpolación numérica — Figura 7.1 (pág. 7)](../imagenes/u5_fig7_1_pag7-07.png)
 
 ### ¿Qué diferencia hay entre tablas con valores equidistantes y no equidistantes?
 | Característica | Tablas con valores equidistantes | Tablas con valores no equidistantes |
@@ -101,7 +106,9 @@ $$P_n(x) = \binom{u}{0} y_0 + \binom{u}{1}\Delta y_0 + \binom{u}{2}\Delta^2 y_0 
   $$P_2(x) = y_0 + \frac{\Delta y_0}{h}(x - x_0) + \frac{\Delta^2 y_0}{2!\, h^2}(x - x_0)(x - x_1)$$
 
 ### ¿Cómo se deduce la fórmula cuadrática (con $x_0 = -h$, $x_1 = 0$, $x_2 = h$)?
-Trasladando el origen al punto central $x_1$ ($x_0 = -h$, $x_1 = 0$, $x_2 = h$), se plantea la parábola (ec. 7.9):
+Trasladando el origen al punto central $x_1$ ($x_0 = -h$, $x_1 = 0$, $x_2 = h$, Figura 7.2), se plantea la parábola (ec. 7.9):
+
+![Interpolación cuadrática — Figura 7.2 (pág. 22)](../imagenes/u5_cuadratica_pag22-22.png)
 
 $$y = ax^2 + bx + c$$
 
@@ -199,6 +206,10 @@ Sustituyendo los $a_r$ se obtiene la **Fórmula de Lagrange** (ec. 7.15):
 
 $$P_n(x) = y_0\frac{(x - x_1)(x - x_2)\dots(x - x_n)}{(x_0 - x_1)(x_0 - x_2)\dots(x_0 - x_n)} + y_1\frac{(x - x_0)(x - x_2)\dots(x - x_n)}{(x_1 - x_0)(x_1 - x_2)\dots(x_1 - x_n)} + \dots + y_n\frac{(x - x_0)(x - x_1)\dots(x - x_{n-1})}{(x_n - x_0)(x_n - x_1)\dots(x_n - x_{n-1})}$$
 
+En **forma general compacta** (sumatoria del producto de cocientes):
+
+$$P_n(x) = \sum_{i=0}^{n} y_i \prod_{\substack{j=0 \\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j}$$
+
 ### ¿Cuál es la expresión práctica de la fórmula? ¿Qué son los coeficientes lagrangianos en valores equidistantes? ¿Qué ventajas y limitaciones tiene?
 Dividiendo ambos miembros de (7.15) por $(x - x_0)(x - x_1)\dots(x - x_n)$ se obtiene la forma práctica (ec. 7.16); tras sumar el segundo miembro, se multiplica por $(x - x_0)\dots(x - x_n)$:
 
@@ -239,7 +250,10 @@ Imponiendo sucesivamente el paso por $A_0, A_1, \dots, A_n$:
    $$a_k = \frac{y_k - P_{k-1}(x_k)}{(x_k - x_0)(x_k - x_1)\dots(x_k - x_{k-1})}$$
 
 ### ¿Qué mide el numerador de cada coeficiente? ¿Cómo se obtiene una cota del error término a término?
-- **Significado del numerador:** $y_k - P_{k-1}(x_k)$ mide el **error** cometido al aproximar $y_k$ mediante el polinomio de orden $(k-1)$ evaluado en $x_k$.
+
+![Interpolación parabólica progresiva — Figura 7.4 (pág. 9)](../imagenes/u5_progresiva_pag9-09.png)
+
+- **Significado del numerador:** $y_k - P_{k-1}(x_k)$ mide el **error** cometido al aproximar $y_k$ mediante el polinomio de orden $(k-1)$ evaluado en $x_k$ (en la Figura 7.4, las llaves verticales $y_1 - P_0(x_1)$ e $y_2 - P_1(x_2)$ muestran cuánto se desvía cada polinomio previo del siguiente punto).
 - **Control del error:** los numeradores $y_k - P_{k-1}(x_k)$ (y cada término agregado $a_k \prod_{j=0}^{k-1}(x - x_j)$) indican la precisión lograda en el paso anterior, permitiendo decidir si detenerse o agregar otro punto.
 
 ### ¿En qué se diferencia de Lagrange? ¿Qué ventajas y limitaciones tiene?

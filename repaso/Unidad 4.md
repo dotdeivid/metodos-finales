@@ -1,5 +1,12 @@
 # Unidad 4: Sistemas de ecuaciones lineales
 
+## Conceptos previos de matrices
+- **Determinante ($\det(A)$ o $|A|$):** número escalar único asociado a toda matriz cuadrada $A$. Si $\det(A) \neq 0$, la matriz es invertible y el sistema $A X = C$ tiene solución única; si $\det(A) = 0$, la matriz es singular (no tiene inversa) y el sistema homogéneo $A X = 0$ admite soluciones no triviales (clave en $|A - \lambda I| = 0$).
+- **Matriz identidad ($I$):** matriz cuadrada con **$1$ en la diagonal principal** y **$0$ en el resto**; es el elemento neutro del producto matricial ($A \cdot I = I \cdot A = A$).
+- **Matriz inversa ($A^{-1}$):** para una matriz cuadrada $A$ con $\det(A) \neq 0$, es la única matriz tal que $A \cdot A^{-1} = A^{-1} \cdot A = I$; permite expresar $X = A^{-1}C$ y hallar el autovalor mínimo en el método de las potencias.
+
+---
+
 ## 1. Rouché-Frobenius
 
 ### ¿Cómo se escribe un sistema $n \times m$ en forma matricial?
@@ -57,6 +64,11 @@ Sin errores inherentes en los datos de entrada ($a_{ij}$ y $C_i$), el error de l
 
 ## 3. Eliminación de Gauss
 
+- **Tipo:** Método **directo**.
+- **Cuándo usarlo:** para resolver un **único sistema** lineal cuadrado $n \times n$ de tamaño pequeño o mediano (hasta ~20–25 ecuaciones) con matriz densa y no singular.
+- **Error del método:** sin error de truncamiento (en aritmética exacta da la solución exacta); solo **error de redondeo** acumulado en punto flotante, que crece con $O(n^3)$.
+- **Significado de los parámetros:** $a_{ij}$ (coeficientes de la matriz), $C_i = a_{i,n+1}$ (términos independientes), $a_{kk}$ (elemento pivote de la etapa $k$), $m_{ji} = a_{ji}/a_{ii}$ (multiplicadores de eliminación), $x_i$ (incógnitas).
+
 ### ¿En qué consisten la eliminación hacia adelante y la sustitución hacia atrás?
 Dado un sistema cuadrado $n \times n$ de ecuaciones linealmente independientes, la técnica consta de dos fases:
 
@@ -68,6 +80,14 @@ Dado un sistema cuadrado $n \times n$ de ecuaciones linealmente independientes, 
 - **Elemento pivote:** coeficiente de la incógnita a eliminar dentro de la ecuación pivote (en la etapa $k$, el elemento diagonal $a_{kk}^{(k-1)}$).
 
 ### ¿Cómo se deducen las fórmulas de eliminación y de sustitución inversa?
+
+Tomando como referencia un **sistema general $3 \times 3$**:
+
+$$\begin{cases}
+a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = C_1 \\
+a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = C_2 \\
+a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = C_3
+\end{cases}$$
 
 **1. Eliminación hacia adelante:**
 Para eliminar $x_1$ de la segunda ecuación ($a_{21}x_1 + a_{22}x_2 + \dots + a_{2n}x_n = C_2$), se multiplica la primera ecuación por el multiplicador $\frac{a_{21}}{a_{11}}$:
@@ -116,7 +136,7 @@ $$x_n = \frac{a_{nm}}{a_{nn}}, \qquad x_i = \frac{a_{im} - \displaystyle\sum_{j=
 10. Mostrar $(x_1, \dots, x_n)$ y detener.
 
 ### ¿Qué ventajas y limitaciones tiene? ¿Cuántas ecuaciones puede resolver?
-- **Costo computacional:** $\dfrac{2n^3 + 3n^2 - 5n}{6} + \dfrac{n^2 + n}{2} = \dfrac{n^3}{3} + n^2 - \dfrac{n}{3} \approx \dfrac{n^3}{3}$ multiplicaciones/divisiones y $\dfrac{n^3 - n}{3} + \dfrac{n^2 - n}{2} = \dfrac{n^3}{3} + \dfrac{n^2}{2} - \dfrac{5n}{6} \approx \dfrac{n^3}{3}$ adiciones/sustracciones (para $n$ grande), por lo que tiempo de cómputo y redondeos crecen como $n^3$.
+- **Costo computacional:** $\dfrac{2n^3 + 3n^2 - 5n}{6} + \dfrac{n^2 + n}{2} = \dfrac{n^3}{3} + n^2 - \dfrac{n}{3} \approx \dfrac{n^3}{3}$ multiplicaciones/divisiones y $\dfrac{n^3 - n}{3} + \dfrac{n^2 - n}{2} = \dfrac{n^3}{3} + \dfrac{n^2}{2} - \dfrac{5n}{6} \approx \dfrac{n^3}{3}$ adiciones/sustracciones, es decir, orden **$O(n^3)$**.
 - **Cantidad de ecuaciones:** resuelve satisfactoriamente del orden de **20 a 25 ecuaciones**, limitado por la propagación de errores de redondeo.
 - **Ventajas:** es el algoritmo directo más básico y requiere menos operaciones que Gauss-Jordan para un único sistema.
 - **Limitaciones:** resuelve un único vector de términos independientes a la vez; falla ante un pivote nulo (requiere intercambio de filas) y pierde precisión si el pivote es muy pequeño.
@@ -124,6 +144,11 @@ $$x_n = \frac{a_{nm}}{a_{nn}}, \qquad x_i = \frac{a_{im} - \displaystyle\sum_{j=
 ---
 
 ## 4. Gauss-Jordan
+
+- **Tipo:** Método **directo**.
+- **Cuándo usarlo:** cuando se necesita calcular la **matriz inversa $A^{-1}$** ($[A \mid I] \to [I \mid A^{-1}]$) o resolver **múltiples sistemas con la misma matriz $A$ y distintos vectores independientes** simultáneamente (en sistemas de hasta ~20–25 ecuaciones).
+- **Error del método:** sin error de truncamiento; solo **error de redondeo** en punto flotante (costo $O(n^3)$, con más operaciones que Gauss).
+- **Significado de los parámetros:** $a_{ij}$ (elementos de la matriz ampliada $[A \mid C]$), $a_{11}$ o $a_{kk}$ (elemento pivote), $b_{ij}$ (elementos de la matriz transformada en cada paso), $I$ (matriz identidad), $X$ (vector solución).
 
 ### ¿En qué se diferencia del método de Gauss?
 En Gauss-Jordan, cada incógnita se elimina de **todas las ecuaciones restantes** (tanto las anteriores como las posteriores a la ecuación pivote), llevando la matriz de coeficientes a la identidad. Así, **no requiere sustitución inversa** y las soluciones se leen directamente en la columna de términos independientes.
@@ -152,10 +177,31 @@ En la formulación rotativa sobre la matriz ampliada $A$ ($n$ filas y $m = n+1$ 
 
 ## 5. Gauss-Seidel
 
-Es un **método iterativo** para resolver sistemas $A x = b$.
+- **Tipo:** Método **iterativo**.
+- **Cuándo usarlo:** en **sistemas grandes** (centenares de ecuaciones) o **matrices dispersas** (alto porcentaje de ceros), especialmente cuando la matriz es **diagonalmente dominante** (convergencia asegurada).
+- **Error del método:** error por **truncamiento de iteraciones** (se detiene cuando $\|x - XO\| < TOL$, verificable mediante residuos en las ecuaciones originales); presenta muy baja propagación de redondeos porque cada iteración corrige la anterior.
+- **Significado de los parámetros:** $a_{ij}$ (coeficientes de $A$, con $a_{ii} \neq 0$), $b_i$ (términos independientes), $x_i$ (aproximación en la iteración actual $k$), $XO_j = x_j^{(k-1)}$ (aproximación de la iteración anterior), $TOL$ o $E$ (tolerancia de parada), $N$ (máximo de iteraciones).
+
+Tomando como referencia un **sistema general $3 \times 3$**:
+
+$$\begin{cases}
+a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1 \\
+a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2 \\
+a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = b_3
+\end{cases}$$
 
 ### ¿Qué es la incógnita dominante? ¿Cómo se despeja cada incógnita?
-En cada ecuación, la **incógnita dominante** es la de mayor coeficiente en valor absoluto; conviene reordenar las filas para ubicar estos coeficientes sobre la diagonal principal ($a_{ii}$). De cada ecuación $i$, se despeja $x_i$ usando **inmediatamente los valores ya actualizados** en la iteración actual para $j < i$ y los de la iteración anterior ($XO_j = x_j^{(k-1)}$) para $j > i$:
+En cada ecuación, la **incógnita dominante** es la de mayor coeficiente en valor absoluto; conviene reordenar las filas para ubicar estos coeficientes sobre la diagonal principal ($a_{ii}$).
+
+Para el sistema $3 \times 3$, despejando cada incógnita y usando **inmediatamente los valores ya actualizados** en la iteración $k$:
+
+$$\begin{aligned}
+x_1^{(k)} &= \frac{b_1 - a_{12}\,x_2^{(k-1)} - a_{13}\,x_3^{(k-1)}}{a_{11}} \\
+x_2^{(k)} &= \frac{b_2 - a_{21}\,x_1^{(k)} - a_{23}\,x_3^{(k-1)}}{a_{22}} \\
+x_3^{(k)} &= \frac{b_3 - a_{31}\,x_1^{(k)} - a_{32}\,x_2^{(k)}}{a_{33}}
+\end{aligned}$$
+
+En forma general para $n$ ecuaciones ($j < i$ usa el valor nuevo $x_j$; $j > i$ usa el valor anterior $XO_j = x_j^{(k-1)}$):
 
 $$x_i = \frac{b_i - \displaystyle\sum_{j=1}^{i-1} a_{ij} x_j - \displaystyle\sum_{j=i+1}^{n} a_{ij} XO_j}{a_{ii}} \quad (a_{ii} \neq 0)$$
 
@@ -187,6 +233,24 @@ $$x_i = \frac{b_i - \displaystyle\sum_{j=1}^{i-1} a_{ij} x_j - \displaystyle\sum
 
 ## 6. Factorización LU
 
+- **Tipo:** Método **directo**.
+- **Cuándo usarlo:** cuando deben resolverse **múltiples sistemas con la misma matriz $A$ y distintos vectores $b$** (la factorización cuesta $O(n^3)$ una sola vez y cada nuevo $b$ se resuelve en $O(n^2)$), o para calcular $A^{-1}$ y $\det(A)$.
+- **Error del método:** sin error de truncamiento; solo **error de redondeo** acumulado en la descomposición $O(n^3)$ y las sustituciones $O(n^2)$ (requiere pivoteo $PA = LU$ si hay pivotes nulos o muy pequeños).
+- **Significado de los parámetros:** $A$ (matriz de coeficientes), $L$ (triangular inferior con $1$ en la diagonal y multiplicadores $f_{ij}$ debajo), $U$ (triangular superior resultante de la eliminación), $y$ (vector auxiliar tal que $Ux = y$ y $Ly = b$), $b$ (términos independientes), $x$ (vector incógnita).
+
+Tomando como referencia un **sistema general $3 \times 3$**:
+
+$$\begin{cases}
+a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1 \\
+a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2 \\
+a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = b_3
+\end{cases}
+\quad \Longleftrightarrow \quad
+\begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+=
+\begin{bmatrix} b_1 \\ b_2 \\ b_3 \end{bmatrix}$$
+
 ### ¿Para qué sirve? ¿Cuándo conviene frente a Gauss?
 Consiste en descomponer la matriz $A$ como el producto de dos matrices triangulares:
 
@@ -194,7 +258,7 @@ $$A = L U$$
 
 donde $L$ es una **matriz triangular inferior con $1$ en la diagonal principal** y $U$ es una **matriz triangular superior**.
 
-- **Cuándo conviene frente a Gauss:** cuando deben resolverse múltiples sistemas con la **misma matriz $A$ pero distintos vectores $b$**, ya que la factorización de $A$ se hace una sola vez y cada nuevo $b$ se resuelve en apenas $\sim n^2$ FLOPS.
+- **Cuándo conviene frente a Gauss:** cuando deben resolverse múltiples sistemas con la **misma matriz $A$ pero distintos vectores $b$**, ya que la factorización de $A$ se hace una sola vez en $O(n^3)$ y cada nuevo $b$ se resuelve en apenas $O(n^2)$.
 
 ### ¿Cómo se obtienen las matrices $L$ y $U$?
 Se obtienen directamente mediante la fase de **eliminación hacia adelante de Gauss** aplicada a $A$: **$U$** es la matriz triangular superior resultante y **$L$** se forma colocando $1$ en la diagonal principal y los **multiplicadores de eliminación** $f_{ij}$ debajo de ella. Para un sistema $3 \times 3$:
@@ -207,11 +271,11 @@ U = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ 0 & a'_{22} & a'_{23} \\ 0 & 0 &
 ### ¿Cuáles son los pasos de la solución (descomposición y sustituciones)?
 Para resolver $A x = b \iff L (U x) = b$, se define el vector intermedio $y = U x$ y se ejecutan dos etapas:
 
-1. **Paso de descomposición LU:** factorizar $A = L U$ (costo $\sim n^3/3$).
-2. **Paso de sustitución:** primero **sustitución hacia adelante** resolviendo $L y = b$ para obtener $y$ (costo $\sim n^2$ FLOPS), y luego **sustitución inversa** resolviendo $U x = y$ para despejar $x$.
+1. **Paso de descomposición LU:** factorizar $A = L U$ (costo $O(n^3)$).
+2. **Paso de sustitución:** primero **sustitución hacia adelante** resolviendo $L y = b$ para obtener $y$ (costo $O(n^2)$), y luego **sustitución inversa** resolviendo $U x = y$ para despejar $x$ (costo $O(n^2)$).
 
 ### ¿Qué ventajas y limitaciones tiene?
-- **Ventajas:** reutiliza la factorización $A = LU$ para múltiples vectores $b$ en $\sim n^2$ FLOPS cada uno, y permite calcular $A^{-1}$ y $\det(A) = \prod u_{ii}$.
+- **Ventajas:** reutiliza la factorización $A = LU$ para múltiples vectores $b$ en $O(n^2)$ cada uno, y permite calcular $A^{-1}$ y $\det(A) = \prod u_{ii}$.
 - **Limitaciones:** requiere pivoteo ($P A = L U$) si aparecen pivotes nulos o muy pequeños; no ahorra operaciones frente a Gauss para un único sistema $A x = b$; sujeto a propagación de redondeos en sistemas grandes.
 
 ---
@@ -248,6 +312,11 @@ Sus $n$ raíces son los autovalores $\lambda_i$. Sustituyendo cada $\lambda_i$ e
 
 ## 8. Método de Faddeev-Leverrier
 
+- **Tipo:** Método **directo**.
+- **Cuándo usarlo:** cuando se necesita obtener el **polinomio característico completo** (para hallar todos los autovalores) y la **matriz inversa $A^{-1}$** de una matriz cuadrada pequeña (simétrica o no) sin desarrollar determinantes por menores.
+- **Error del método:** sin error de truncamiento en los coeficientes (solo **error de redondeo** en las $n-1$ multiplicaciones matriciales, costo $O(n^4)$); la búsqueda posterior de raíces del polinomio característico es muy sensible a pequeños redondeos en $b_k$.
+- **Significado de los parámetros:** $A$ (matriz cuadrada $n \times n$), $I$ (matriz identidad), $B_k$ (sucesión de matrices auxiliares), $b_k = \frac{1}{k}\operatorname{tr}(B_k)$ (coeficientes del polinomio característico), $\operatorname{tr}(B_k)$ (traza: suma de la diagonal principal).
+
 ### ¿Para qué sirve? ¿Qué es la traza de una matriz?
 - **Utilidad:** genera los coeficientes $p_i$ del **polinomio característico** de cualquier matriz cuadrada $A$ (simétrica o no) y obtiene automáticamente la **matriz inversa $A^{-1}$** al finalizar.
 - **Traza de una matriz ($\operatorname{tr} A$):** suma de los elementos de la diagonal principal: $\operatorname{tr} A = a_{11} + a_{22} + \dots + a_{nn}$.
@@ -278,7 +347,12 @@ B_k &= A(B_{k-1} - b_{k-1} I) & b_k &= \frac{1}{k} \operatorname{tr} B_k \qquad 
 
 ## 9. Método de las potencias
 
-Es un **método iterativo** que obtiene el **autovalor de mayor magnitud** o el **de menor magnitud**, junto con sus autovectores asociados **simultáneamente**.
+- **Tipo:** Método **iterativo**.
+- **Cuándo usarlo:** en **matrices grandes y dispersas** cuando solo interesa el **autovalor de mayor magnitud** (o el de **menor magnitud** usando $A^{-1}$) junto con su autovector asociado, sin calcular el polinomio característico completo.
+- **Error del método:** error por **truncamiento de iteraciones** (controlado deteniendo cuando dos aproximaciones sucesivas difieren en menos que la tolerancia $E$; la convergencia es más lenta cuanto más cercano a $1$ sea $|\lambda_2 / \lambda_1|$).
+- **Significado de los parámetros:** $A$ (matriz cuadrada $n \times n$, o $A^{-1}$ para hallar $\lambda_{\min}$), $X_0$ (vector inicial arbitrario no nulo), $X_k$ (vector normalizado en la iteración $k$), $\bar{\lambda}$ (aproximación al autovalor dominante), $E$ (tolerancia de parada).
+
+Obtiene el **autovalor de mayor magnitud** o el **de menor magnitud**, junto con sus autovectores asociados **simultáneamente**.
 
 ### ¿Qué autovalores permite obtener? ¿Cómo se determina el más pequeño?
 - **Autovalor máximo ($\bar{\lambda}$):** se trabaja directamente con $A X = \bar{\lambda} X$.

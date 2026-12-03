@@ -127,6 +127,8 @@ Suponiendo $x_k = x_0 + kh$ y $f_k = f(x_k)$:
 | **Simpson 3/8** | $3$ | $\displaystyle \int_{x_0}^{x_3} f(x)\,dx \approx \frac{3h}{8}(f_0 + 3f_1 + 3f_2 + f_3)$ | $\displaystyle E = -\frac{3h^5}{80}f^{(iv)}(\zeta)$ |
 | **Boole** | $4$ | $\displaystyle \int_{x_0}^{x_4} f(x)\,dx \approx \frac{2h}{45}(7f_0 + 32f_1 + 12f_2 + 32f_3 + 7f_4)$ | $\displaystyle E = -\frac{8h^7}{945}f^{(vi)}(\zeta)$ |
 
+![Interpretación gráfica de la regla trapezoidal y las dos reglas de Simpson (pág. 7)](../imagenes/u6_newton_cotes_3curvas_pag7-07.png)
+
 ### ¿De qué depende el error de cada regla? ¿Por qué no se utilizan fórmulas de orden muy elevado?
 - **Dependencia del error:** depende de **potencias de $h$** ($h^3, h^5, h^7$) y de derivadas de orden superior de $f$ evaluadas en un punto intermedio $\zeta$ del intervalo.
 - **Simpson:** destaca por su **alta relación precisión/coste**.
@@ -140,7 +142,11 @@ Suponiendo $x_k = x_0 + kh$ y $f_k = f(x_k)$:
 - **Regla simple ($n = 1$):** aproxima el área bajo $f(x)$ entre $a$ y $b$ mediante un trapecio limitado por la cuerda entre $(a, f(a))$ y $(b, f(b))$.
 - **Regla múltiple ($n \ge 2$):** subdivide $[x_0, x_n]$ en $n$ franjas de igual ancho $h = \frac{b-a}{n}$ y sustituye la curva por una **poligonal inscripta** (discretización).
 
+![Regla del trapecio de aplicación múltiple — Figura 21.7 (pág. 12)](../imagenes/u6_trapecio_multiple_pag12-12.png)
+
 ### ¿Cómo se deduce la fórmula?
+
+![Fórmula de los trapecios — Figura 8.1 (pág. 15)](../imagenes/u6_trapecio_fig8_1_pag15-15.png)
 Dados $n+1$ puntos equidistantes $(x_0, y_0), \dots, (x_n, y_n)$ con $x_k - x_{k-1} = h = \frac{b - a}{n}$ ($k = 1, \dots, n$), el área de cada trapecio parcial es la semisuma de las bases por la altura $h$:
 
 $$\text{área}(x_0; A_0; A_1; x_1) \approx \frac{1}{2}(y_0 + y_1)h, \quad \dots, \quad \text{área}(x_{n-1}; A_{n-1}; A_n; x_n) \approx \frac{1}{2}(y_{n-1} + y_n)h$$
@@ -165,6 +171,8 @@ $$I = \int_{x_0}^{x_n} f(x)\,dx \cong \frac{h}{2}\left(y_0 + 2y_1 + 2y_2 + \dots
 
 ### ¿Cuál es su interpretación geométrica?
 Aproxima la curva mediante **arcos de parábola de segundo grado** que pasan por cada tres puntos consecutivos $(A_0, A_1, A_2)$, siguiendo la curvatura de $f(x)$ mucho mejor que una poligonal.
+
+![Fórmula de Simpson — Figura 8.2 (pág. 4)](../imagenes/u6_simpson13_pag4-04.png)
 
 ### ¿Cómo se deduce la fórmula (parábola con $x_0 = -h$, $x_1 = 0$, $x_2 = h$)?
 Considerando tres puntos equidistantes $A_0, A_1, A_2$ ($x_1 - x_0 = x_2 - x_1 = h$) y ubicando el eje $y$ en $A_1$:
@@ -215,7 +223,9 @@ donde:
 Se aplica cuando $n = 3$ (o múltiplo de $3$), o combinada con Simpson 1/3 separando 3 franjas cuando $n$ es impar.
 
 ### ¿Cómo se deduce la fórmula (parábola cúbica por cuatro puntos)?
-Se aproximan cuatro puntos equidistantes $A_0, A_1, A_2, A_3$ mediante una **parábola cúbica** $y = ax^3 + bx^2 + cx + d$, ubicando el eje $y$ en el punto medio entre $A_1$ y $A_2$:
+Se aproximan cuatro puntos equidistantes $A_0, A_1, A_2, A_3$ mediante una **parábola cúbica** $y = ax^3 + bx^2 + cx + d$, ubicando el eje $y$ en el punto medio entre $A_1$ y $A_2$ (Figura 8.3):
+
+![Regla de los tres octavos de Simpson — Figura 8.3 (pág. 12)](../imagenes/u6_simpson38_pag12-12.png)
 
 $$x_0 = -\frac{3h}{2}, \qquad x_1 = -\frac{h}{2}, \qquad x_2 = \frac{h}{2}, \qquad x_3 = \frac{3h}{2}$$
 
