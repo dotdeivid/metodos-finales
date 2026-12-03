@@ -1,12 +1,5 @@
 # Unidad 4: Sistemas de ecuaciones lineales
 
-## Conceptos previos de matrices
-- **Determinante ($\det(A)$ o $|A|$):** número escalar único asociado a toda matriz cuadrada $A$. Si $\det(A) \neq 0$, la matriz es invertible y el sistema $A X = C$ tiene solución única; si $\det(A) = 0$, la matriz es singular (no tiene inversa) y el sistema homogéneo $A X = 0$ admite soluciones no triviales (clave en $|A - \lambda I| = 0$).
-- **Matriz identidad ($I$):** matriz cuadrada con **$1$ en la diagonal principal** y **$0$ en el resto**; es el elemento neutro del producto matricial ($A \cdot I = I \cdot A = A$).
-- **Matriz inversa ($A^{-1}$):** para una matriz cuadrada $A$ con $\det(A) \neq 0$, es la única matriz tal que $A \cdot A^{-1} = A^{-1} \cdot A = I$; permite expresar $X = A^{-1}C$ y hallar el autovalor mínimo en el método de las potencias.
-
----
-
 ## 1. Rouché-Frobenius
 
 ### ¿Cómo se escribe un sistema $n \times m$ en forma matricial?
@@ -25,7 +18,10 @@ se escribe en **forma matricial** como $A X = C$, donde $A \in \mathbb{R}^{n \ti
 
 ### ¿Qué diferencia hay entre sistemas homogéneos y no homogéneos?
 - **Sistema No Homogéneo ($C \neq 0$):** los $C_i$ no son simultáneamente nulos; para admitir solución única, las ecuaciones deben ser linealmente independientes (LI) y cumplirse $r = m$.
-- **Sistema Homogéneo ($C = 0$, es decir $A X = 0$):** todos los $C_i$ valen $0$; siempre es compatible ($r = r'$) porque agregar una columna de ceros no altera la independencia lineal de las filas, siempre admite la **solución trivial** ($x_1 = x_2 = \dots = x_m = 0$) y solo tiene **soluciones no triviales** si $r < m$ (en sistemas cuadrados $n \times n$, cuando $r < n \iff \det(A) = 0$).
+- **Sistema Homogéneo ($C = 0$, es decir $A X = 0$):** todos los $C_i$ valen $0$; siempre es compatible ($r = r'$) porque agregar una columna de ceros no altera la independencia lineal de las filas, siempre admite la **solución trivial** y solo tiene **soluciones no triviales** si $r < m$ (en sistemas cuadrados $n \times n$, cuando $r < n \iff \det(A) = 0$).
+  - **Solución trivial:** la solución obvia donde **todas las incógnitas valen cero** ($x_1 = x_2 = \dots = x_m = 0$); siempre satisface $A X = 0$.
+  - **Solución no trivial:** cualquier solución donde **al menos una incógnita es distinta de cero** ($X \neq 0$).
+  - **Determinante ($\det(A)$ o $|A|$):** número escalar único asociado a toda matriz cuadrada $A$. Si $\det(A) \neq 0$, la matriz es invertible y $A X = C$ tiene solución única; si $\det(A) = 0$, es singular (no tiene inversa) y el sistema homogéneo $A X = 0$ admite soluciones no triviales.
 
 ### ¿Qué son la matriz ampliada y el rango?
 - **Matriz ampliada ($A'$, u orlada):** matriz obtenida al agregar a $A$ la columna $C$: $A' = [A \mid C]$.
@@ -147,6 +143,8 @@ $$x_n = \frac{a_{nm}}{a_{nn}}, \qquad x_i = \frac{a_{im} - \displaystyle\sum_{j=
 
 - **Tipo:** Método **directo**.
 - **Cuándo usarlo:** cuando se necesita calcular la **matriz inversa $A^{-1}$** ($[A \mid I] \to [I \mid A^{-1}]$) o resolver **múltiples sistemas con la misma matriz $A$ y distintos vectores independientes** simultáneamente (en sistemas de hasta ~20–25 ecuaciones).
+  - **Matriz identidad ($I$):** matriz cuadrada con **$1$ en la diagonal principal** y **$0$ en el resto**; es el neutro del producto matricial ($A \cdot I = I \cdot A = A$).
+  - **Matriz inversa ($A^{-1}$):** para una matriz cuadrada $A$ con $\det(A) \neq 0$, es la única matriz tal que $A \cdot A^{-1} = A^{-1} \cdot A = I$ (permite despejar $X = A^{-1}C$).
 - **Error del método:** sin error de truncamiento; solo **error de redondeo** en punto flotante (costo $O(n^3)$, con más operaciones que Gauss).
 - **Significado de los parámetros:** $a_{ij}$ (elementos de la matriz ampliada $[A \mid C]$), $a_{11}$ o $a_{kk}$ (elemento pivote), $b_{ij}$ (elementos de la matriz transformada en cada paso), $I$ (matriz identidad), $X$ (vector solución).
 

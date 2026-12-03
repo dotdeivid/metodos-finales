@@ -48,7 +48,8 @@ $$\text{Variable dependiente} = f(\text{variables independientes};\; \text{pará
 
 ### ¿Cómo se pasa de la ecuación diferencial a operaciones aritméticas?
 
-- **¿En qué consiste?** En transformar una ecuación diferencial (que involucra derivadas) en una fórmula algebraica que pueda calcularse usando operaciones aritméticas básicas ($+, -, \times, /$).
+- **¿Qué es una ecuación diferencial ordinaria (EDO) y qué significa cada palabra?** Es una relación que vincula una función desconocida con sus derivadas respecto de una sola variable independiente: **ecuación** (es una igualdad cuya incógnita es una **función** $y(t)$, no un número), **diferencial** (contiene **derivadas** o tasas de cambio, como $\frac{dy}{dt}$) y **ordinaria** (depende de **una única variable independiente**; con varias sería *en derivadas parciales*).
+- **¿En qué consiste?** En transformar una ecuación diferencial en una fórmula algebraica que pueda calcularse usando operaciones aritméticas básicas ($+, -, \times, /$).
 - **¿Cómo se hace?**
   1. Se reemplaza la derivada $\frac{dy}{dt}$ en un instante $t_i$ por una **diferencia finita dividida** sobre un paso finito $\Delta t = t_{i+1} - t_i$:
      $$\frac{dy}{dt} \approx \frac{\Delta y}{\Delta t} = \frac{y(t_{i+1}) - y(t_i)}{t_{i+1} - t_i}$$

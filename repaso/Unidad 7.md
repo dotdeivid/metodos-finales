@@ -7,7 +7,7 @@ Una **ecuación diferencial ordinaria (EDO) de orden $n$** relaciona la variable
 
 $$F\left(x, y, y', y'', \dots, y^{(n)}\right) = 0$$
 
-- **Ordinaria:** existe **una sola variable independiente** (con más de una, serían *ecuaciones en derivadas parciales*).
+- **Significado de cada palabra:** **ecuación** (igualdad cuya incógnita es una **función** $y = f(x)$, no un número), **diferencial** (contiene **derivadas** de la función buscada) y **ordinaria** (existe **una sola variable independiente**; con más de una, serían *ecuaciones en derivadas parciales*).
 - **Orden:** orden de la **derivada superior** de la función incógnita que aparece en la ecuación (ej.: $y'' + y = 0$ es de orden 2; $y' = y$ es de orden 1).
 
 En los métodos numéricos se trabaja principalmente con EDOs de primer orden y primer grado en forma explícita:
