@@ -3,11 +3,7 @@
 ## 1. Raíces de ecuaciones
 
 ### ¿Qué es una raíz de $f(x) = 0$?
-Dada una ecuación de la forma:
-
-$$f(x) = 0$$
-
-donde $f(x)$ es una función de variable real $x$ con coeficientes reales, resolverla consiste en hallar los valores de $x$ —llamados **raíces**— que la anulan ($f(r) = 0$).
+Dada una ecuación de la forma: $f(x) = 0$, donde $f(x)$ es una función de variable real $x$ con coeficientes reales, resolverla consiste en hallar los valores de $x$ —llamados **raíces**— que la anulan ($f(r) = 0$).
 
 - **Interpretación gráfica:** abscisa ($x$) donde la curva $y = f(x)$ corta al eje $x$.
 
@@ -109,7 +105,7 @@ Para evitar **lazos infinitos** si el método diverge, oscila o converge demasia
 ---
 
 ## 5. Bisección o intervalo medio
-También llamado de **corte binario**, **partición de intervalos** o de **Bolzano**. Es un método cerrado que divide repetidamente por la mitad un intervalo que encierra una raíz.
+Es un método cerrado que divide repetidamente por la mitad un intervalo que encierra una raíz.
 
 ### Fórmula y parámetros
 
@@ -301,7 +297,7 @@ Sea $f(x) = 0$ definida, monótona y $f \in C^2$ en $(a; b)$. Converge a la úni
 
 ![Casos convergentes según Fourier — Figura 4.10 (pág. 16)](../imagenes/u3_2_pag16-16.png)
 
-- **Figura 4.10 (los 4 casos convergentes):** combinaciones de concavidad y monotonía con $f(x_0)\cdot f''(x_0) > 0$ que garantizan que la tangente caiga dentro del intervalo: **1)** $f < 0,\, f' > 0,\, f'' < 0$ (arrancar en $a$); **2)** $f > 0,\, f' > 0,\, f'' > 0$ (arrancar en $b$); **3)** $f > 0,\, f' < 0,\, f'' > 0$ (arrancar en $a$); **4)** $f < 0,\, f' < 0,\, f'' < 0$ (arrancar en $b$).
+- **Figura 4.10 (los 4 casos convergentes):** combinaciones de concavidad y monotonía con $f(x_0)\cdot f''(x_0) > 0$ que garantizan que la tangente caiga dentro del intervalo.
 
 > **Cómo explicarlo con tus palabras:** Newton-Raphson reemplaza la curva en cada paso por su tangente en $x_n$ y toma su corte con el eje $x$. Para evitar que diverja (Fig. 4.9), Fourier exige arrancar en el extremo donde $f$ y $f''$ tengan igual signo, asegurando que las tangentes avancen hacia la raíz.
 
