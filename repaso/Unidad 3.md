@@ -118,12 +118,16 @@ $$p_i = \frac{a_i + b_i}{2}$$
 
 ### ¿Cuál es su interpretación geométrica? ¿Qué establece el teorema de Bolzano?
 1. **Teorema de Bolzano:** si $f(x)$ es continua en $[a; b]$ y $f(a)\cdot f(b) < 0$, existe al menos una raíz $u \in (a; b)$ con $f(u) = 0$.
-2. Al dividir $[a; b]$ por su punto medio $\frac{a+b}{2}$, si $f$ no se anula allí, exactamente uno de los dos subintervalos conserva el cambio de signo y pasa a ser $[a_1; b_1]$.
-3. Repitiendo el proceso, se construyen dos sucesiones monótonas que acorralan a $u$:
+2. **Cómo se obtiene la fórmula $p_i = \dfrac{a_i + b_i}{2}$:** en cada paso $i$, para dividir el subintervalo vigente $[a_i; b_i]$ (partiendo de $[a_1; b_1] = [a; b]$) en **dos mitades iguales**, al extremo inferior $a_i$ se le suma la mitad de su amplitud $\frac{b_i - a_i}{2}$:
+
+   $$p_i = a_i + \frac{b_i - a_i}{2} = \frac{2a_i + b_i - a_i}{2} = \frac{a_i + b_i}{2}$$
+
+   *(es decir, el promedio aritmético de ambos extremos).*
+3. Si $f(p_i) \neq 0$, exactamente una de las dos mitades ($[a_i; p_i]$ o $[p_i; b_i]$) conserva el cambio de signo y pasa a ser el nuevo intervalo $[a_{i+1}; b_{i+1}]$. Repitiendo el proceso, se construyen dos sucesiones monótonas que acorralan a $u$:
 
    $$a \le a_1 \le a_2 \le \dots \le a_n \le \dots \le u \le \dots \le b_n \le \dots \le b_2 \le b_1 \le b$$
 
-4. En cada paso la amplitud se reduce a la mitad ($b_1 - a_1 = \frac{b-a}{2}$, $b_2 - a_2 = \frac{b-a}{2^2}$, etc.), por lo que en el paso $n$:
+4. Como en cada paso la amplitud se reduce a la mitad ($b_1 - a_1 = \frac{b-a}{2}$, $b_2 - a_2 = \frac{b-a}{2^2}$, etc.), tras $n$ bisecciones vale:
 
    $$b_n - a_n = \frac{b - a}{2^n}$$
 
@@ -131,7 +135,7 @@ $$p_i = \frac{a_i + b_i}{2}$$
 
    $$\lim_{n \to \infty} (b_n - a_n) = \lim_{n \to \infty} \frac{b - a}{2^n} = 0$$
 
-   Como la amplitud tiende a cero y en todo $[a_n; b_n]$ hay cambio de signo, los extremos convergen a la raíz $u$.
+   Como la amplitud tiende a cero y $u \in [a_n; b_n]$, ambos extremos y el punto medio $p_n = \dfrac{a_n + b_n}{2}$ convergen a la raíz $u$.
 
 ### ¿Cuáles son los pasos del algoritmo?
 1. **Paso 1:** Elegir $a_1$ y $b_1$ que encierren la raíz verificando $f(a_1)\cdot f(b_1) < 0$.
