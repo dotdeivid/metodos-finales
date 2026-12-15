@@ -50,15 +50,15 @@ $$\text{Variable dependiente} = f(\text{variables independientes};\; \text{pará
 
 - **¿Qué es una ecuación diferencial ordinaria (EDO) y qué significa cada palabra?** Es una relación que vincula una función desconocida con sus derivadas respecto de una sola variable independiente: **ecuación** (es una igualdad cuya incógnita es una **función** $y(t)$), **diferencial** (contiene **derivadas** como $\frac{dy}{dt}$) y **ordinaria** (depende de **una única variable independiente**; con varias sería *en derivadas parciales*).
 - **¿En qué consiste?** En transformar una ecuación diferencial en una fórmula algebraica que pueda calcularse usando operaciones aritméticas básicas ($+, -, \times, /$).
-- **¿Cómo se hace?**
-  1. Se reemplaza la derivada $\frac{dy}{dt}$ en un instante $t_i$ por una **diferencia finita dividida** sobre un paso finito $\Delta t = t_{i+1} - t_i$:
-     $$\frac{dy}{dt} \approx \frac{\Delta y}{\Delta t} = \frac{y(t_{i+1}) - y(t_i)}{t_{i+1} - t_i}$$
-  2. Se sustituye esa aproximación en la ecuación diferencial $\frac{dy}{dt} = f(t_i, y_i)$ y se despeja el valor siguiente $y(t_{i+1})$ (**Método de Euler**):
-     $$y(t_{i+1}) = y(t_i) + f(t_i, y_i)\,(t_{i+1} - t_i)$$
-  3. De este modo, el cálculo continuo se reduce a la regla iterativa:
+- **¿Cómo se hace?** (tomando la ecuación del paracaidista $\frac{dv}{dt} = g - \frac{c}{m}v$):
+  1. Se reemplaza la derivada $\frac{dv}{dt}$ en un instante $t_i$ por una **diferencia finita dividida** sobre un paso finito $t_{i+1} - t_i$:
+     $$\frac{dv}{dt} \approx \frac{\Delta v}{\Delta t} = \frac{v(t_{i+1}) - v(t_i)}{t_{i+1} - t_i}$$
+  2. Se sustituye esa aproximación en la ecuación diferencial y se despeja el valor siguiente $v(t_{i+1})$ (**Método de Euler**):
+     $$v(t_{i+1}) = v(t_i) + \left[g - \frac{c}{m}v(t_i)\right]\,(t_{i+1} - t_i)$$
+  3. De este modo, el cálculo continuo se reduce a la regla:
      $$\text{valor nuevo} = \text{valor anterior} + \text{pendiente} \times \text{tamaño de paso}$$
 
-> **Para el oral:** La clave para pasar de una EDO a operaciones aritméticas es discretizar la derivada reemplazando $\frac{dy}{dt}$ por el cociente incremental $\frac{y(t_{i+1}) - y(t_i)}{t_{i+1} - t_i}$ y despejar $y(t_{i+1})$.
+> **Para el oral:** La clave para pasar de una EDO a operaciones aritméticas es discretizar la derivada reemplazando $\frac{dv}{dt}$ por el cociente incremental $\frac{v(t_{i+1}) - v(t_i)}{t_{i+1} - t_i}$ y despejar $v(t_{i+1})$.
 
 ---
 

@@ -97,10 +97,10 @@ Acotar y separar las raíces antes de aplicarlo, y elegir un incremento inicial 
 ### ¿Qué criterios de detención existen? ¿Qué dificultades presenta cada uno?
 Como es un algoritmo infinito, se detiene fijando una tolerancia admisible $E > 0$:
 1. **Sobre la variable independiente:** $|x_i - x_{i-1}| \le E$ *(dificultad: si converge lento, dos pasos seguidos pueden diferir poco estando lejos de la raíz)*.
-2. **Sobre el valor de la función:** $|f(x_i)| \le E$ *(dificultad: si la curva es muy chata cerca de la raíz, $|f(x_i)|$ puede ser chico aunque $x_i$ esté lejos de la raíz; si es muy empinada, puede ocurrir lo inverso)*.
+2. **Sobre el valor de la función:** $|f(x_i)| \le E$ *(dificultad: $f(p_n)$ puede ser cercano a cero aunque $p_n$ difiera significativamente de la raíz $p$)*.
 
 ### ¿Por qué se fija un máximo de iteraciones?
-Para evitar **lazos infinitos** si el método diverge, oscila o converge demasiado lento sin alcanzar nunca la tolerancia fijada.
+Para evitar **lazos infinitos** cuando una sucesión diverge (o cuando el programa está mal codificado).
 
 ---
 
@@ -231,10 +231,10 @@ $$x_3 = \frac{x_1 y_2 - x_2 y_1}{y_2 - y_1}$$
 > **Cómo explicarlo con tus palabras:** A diferencia de intervalo medio (que parte por la mitad a ciegas), Regula Falsi traza la secante entre $P_1$ y $P_2$ (de signo opuesto) y toma como aproximación $x_3$ su corte con el eje $x$. Luego descarta el extremo de igual signo que $f(x_3)$ y repite.
 
 ### ¿Qué ventajas y limitaciones tiene frente al método de tanteos?
-- **Ventajas:** más rápido que tanteos (y suele superar a bisección en funciones casi lineales); mantiene siempre la raíz encerrada (no diverge); no usa derivadas.
-- **Desventajas:** si la función es muy curva, **uno de los extremos queda fijo** (como $P_1$ en la Fig. 4.7), volviendo lineal y lenta la convergencia.
+- **Ventajas:** más rápido que tanteos; mantiene siempre la raíz encerrada (no diverge); no usa derivadas.
+- **Desventajas:** **uno de los extremos puede quedar fijo** (como $P_1$ en la Fig. 4.7).
 - **Cuándo usarlo:** con $f$ continua y monótona en un intervalo de separación con $f(x_1)\cdot f(x_2) < 0$, sin derivadas y buscando convergencia segura.
-- **Control de error:** como un extremo puede quedar estancado y la amplitud no tiende a cero, se detiene con tolerancia $\varepsilon > 0$ mediante $|x_{\text{nuevo}} - x_{\text{anterior}}| < \varepsilon$, error relativo $\dfrac{|x_{\text{nuevo}} - x_{\text{anterior}}|}{|x_{\text{nuevo}}|} < \varepsilon$ o $|f(x_{\text{nuevo}})| < \varepsilon$.
+- **Control de error:** se detiene con tolerancia $\varepsilon > 0$ mediante $|x_{\text{nuevo}} - x_{\text{anterior}}| < \varepsilon$, error relativo $\dfrac{|x_{\text{nuevo}} - x_{\text{anterior}}|}{|x_{\text{nuevo}}|} < \varepsilon$ o $|f(x_{\text{nuevo}})| < \varepsilon$.
 
 ---
 
@@ -287,7 +287,7 @@ Sea $f(x) = 0$ definida, monótona y $f \in C^2$ en $(a; b)$. Converge a la úni
 2. **II)** $f'(x) \neq 0$ para todo $x \in (a; b)$ *(la tangente nunca es horizontal)*.
 3. **III)** $f(x_0)\cdot f''(x_0) > 0$ con $x_0 \in [a; b]$ *(la función y su derivada segunda tienen **igual signo** en $x_0$)*.
 
-*(Justificación analítica de III, pág. 20: de $r - a' = -\frac{1}{2}(r - a)^2\frac{f''(\xi)}{f'(a)}$, dividiendo por $a - a' = \frac{f(a)}{f'(a)}$ queda $\frac{r - a'}{a - a'} = \frac{1}{2}(r - a)^2\frac{f''(\xi)}{f(a)} > 0$ si $f(a)$ y $f''$ tienen el mismo signo; esto asegura que $a'$ queda siempre entre $a$ y $r$, acercándose a la raíz).*
+*(Justificación analítica de III, pág. 20: de $r - a' = -\frac{1}{2}(r - a)^2\frac{f''(\xi)}{f'(a)}$, dividiendo por $a' - a = -\frac{f(a)}{f'(a)}$ queda $\frac{r - a'}{a' - a} = \frac{1}{2}\frac{(r - a)^2 f''(\xi)}{f(a)} > 0$ si $f(a)$ y $f''$ tienen el mismo signo; esto asegura que $a'$ queda siempre entre $a$ y $r$, acercándose a la raíz).*
 
 ### ¿Cuál es su interpretación geométrica?
 
@@ -354,9 +354,7 @@ $$x_{n+1} = g(x_n)$$
 4. Detener cuando $|x_{n+1} - x_n| < \varepsilon$ (o error relativo $< \varepsilon$) sin superar un máximo $N_0$ de iteraciones.
 
 ### ¿Qué ocurre si $|g'(x)| \ge 1$?
-El método **diverge** (o no converge a la raíz):
-- **Si $|g'(x)| > 1$:** como $|r - x_{n+1}| = |g'(\xi)|\,|r - x_n| > |r - x_n|$, el error aumenta en cada paso y las aproximaciones se alejan de la raíz $r$ (divergencia monótona si $g'(x) > 1$, o en espiral oscilante si $g'(x) < -1$).
-- **Si $|g'(x)| = 1$:** no se garantiza contracción del error ($|r - x_{n+1}| \approx |r - x_n|$), por lo que el proceso puede oscilar indefinidamente o quedar estancado sin converger. En ambos casos debe elegirse otro despeje $x = g(x)$ que cumpla $|g'(x)| < 1$.
+Si no se cumple $|g'(x)| < 1$, el proceso **diverge** (monótonamente si $g'(x) > 1$, o en espiral si $g'(x) < -1$) o se reduce al caso general donde la recta $y = x$ es interceptada primero, perdiendo la posibilidad de alcanzar el resultado buscado. Debe elegirse otro despeje $x = g(x)$ que cumpla $|g'(x)| < 1$.
 
 ### ¿Qué son la escalera y la espiral?
 
@@ -427,6 +425,6 @@ $$r \approx x_{n+1} - \frac{(x_{n+1} - x_n)^2}{x_{n+1} - 2x_n + x_{n-1}}$$
 
 ### Ventajas, desventajas, cuándo usarlo y error
 - **Ventajas:** acelera cualquier método de 1er orden sin derivadas ni cambiar $g(x)$; sencillo de aplicar.
-- **Desventajas:** no es autónomo (requiere método base convergente de 1er orden); cerca de la raíz el denominador se vuelve muy pequeño y puede haber cancelación numérica por resta.
+- **Desventajas:** no es autónomo (requiere método base convergente de 1er orden).
 - **Cuándo usarlo:** cuando un método de **1er orden** converge lento (ej. punto fijo con $|g'(x)|$ no muy cercano a $0$) y se busca alta precisión en pocos pasos.
-- **Error:** al asumir $E_{n+1}/E_n \approx E_n/E_{n-1}$ y despejar $r$, se cancela el término dominante del error lineal; se detiene cuando el valor acelerado y las iteraciones siguientes dejan de cambiar dentro de la tolerancia.
+- **Error:** se basa en asumir $E_{n+1}/E_n \approx E_n/E_{n-1}$ y despejar $r$; se detiene cuando el valor acelerado y las iteraciones siguientes dejan de cambiar dentro de la tolerancia.

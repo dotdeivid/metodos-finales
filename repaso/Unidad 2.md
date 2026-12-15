@@ -69,7 +69,7 @@ Durante el **procesamiento**, al aproximar ecuaciones o cortar un proceso infini
 Aumentando el número de iteraciones o reduciendo el tamaño del incremento $h$.
 
 #### ¿Cómo se expresa en función del incremento $h$?
-$$E \approx O(h^n)$$
+$$E \approx (h^n)$$
 
 #### ¿Qué es el residuo de una serie?
 Es el **error del método** dado por la suma de todos los términos despreciados al truncar una serie infinita en orden $n$. Tomando como ejemplo $e^x$:
@@ -139,7 +139,7 @@ $$x + y = \mathrm{fl}\big(\mathrm{fl}(x) + \mathrm{fl}(y)\big), \qquad x - y = \
 $$x \times y = \mathrm{fl}\big(\mathrm{fl}(x) \times \mathrm{fl}(y)\big), \qquad x / y = \mathrm{fl}\big(\mathrm{fl}(x) / \mathrm{fl}(y)\big)$$
 
 #### El Épsilon de la computadora ($E$)
-Es la magnitud del intervalo entre el $1$ y el menor número mayor que $1$, distinguible de $1$, representable en memoria. Ningún número entre $1$ y $1 + E$ puede representarse. Dado $1 + \alpha$: si $0 < \alpha < E/2$ se redondea a **$1$**; si $E > \alpha > E/2$ se redondea a **$1 + E$** *(en la filmina figura escrito $1 > \alpha > E/2$, pero el intervalo correcto del hueco es hasta $E$)*.
+Es la magnitud del intervalo entre el $1$ y el menor número mayor que $1$, distinguible de $1$, representable en memoria. Ningún número entre $1$ y $1 + E$ puede representarse. Dado $1 + \alpha$: si $0 < \alpha < E/2$ se redondea a **$1$**; si $1 > \alpha > E/2$ se redondea a **$1 + E$**.
 
 ---
 
@@ -152,7 +152,7 @@ Si $p^*$ es una aproximación al valor verdadero $p$:
 - **Error porcentual ($E_p$):** $E_p = E_r \times 100\% = \dfrac{|p - p^*|}{|p|} \times 100\%$
 
 ### ¿Cuál es la desventaja del error absoluto?
-Depende de la escala del número ($0{,}1$ es despreciable frente a $10\,000$, pero enorme frente a $0{,}3$).
+Depende de la escala del número: por ejemplo, para $p = 0{,}3000 \times 10^1$, $0{,}3000 \times 10^{-3}$ y $0{,}3000 \times 10^4$ con $p^* = 0{,}3100 \times 10^n$, los errores absolutos son muy distintos ($0{,}1$, $0{,}1 \times 10^{-4}$ y $0{,}1 \times 10^3$), aunque en los tres casos el error relativo es idéntico ($0{,}3333 \times 10^{-1}$).
 
 ### ¿Por qué el error relativo es más significativo?
 Porque normaliza el error respecto al valor verdadero y permite comparar la precisión entre cantidades de distinta magnitud.
@@ -173,7 +173,7 @@ Dividir un número aproximado $z + \delta$ por $\varepsilon = 10^{-n}$ ($n > 0$)
 
 #### ¿Cómo se evita la cancelación en la fórmula cuadrática?
 Cuando $b^2 \ge 4ac$ y $\sqrt{b^2 - 4ac} \approx |b|$, se usa doble precisión o se racionaliza el numerador:
-$$x_{1,2} = \frac{-2c}{-b \mp \sqrt{b^2 - 4ac}}$$
+$$x_1 \text{ y } x_2 = \frac{-2c}{-b \pm \sqrt{b^2 - 4ac}}$$
 
 #### ¿Por qué conviene sumar de menor a mayor?
 Porque sumar primero los términos más pequeños hacia los más grandes pierde menos cifras significativas.
@@ -269,7 +269,7 @@ Porque en la práctica no se conoce el signo de cada término (si los errores se
 ### Problema inverso
 
 #### ¿Con qué aproximación deben tomarse los datos para acotar el error del resultado?
-Se determina despejando las cotas $|h_i|$ desde la **Fórmula Fundamental** para garantizar que el error de $y$ no supere la cota prefijada (habitualmente imponiendo igual aporte absoluto por término o igual cota de error).
+Se determina aplicando la **Fórmula Fundamental del Cálculo de Errores** para garantizar que el error de $y$ no supere la cota prefijada.
 
 ### Error estimado en operaciones
 
@@ -288,4 +288,4 @@ Con números inexactos $\tilde{u}$ y $\tilde{v}$:
 - **Exactitud:** indica **qué tan cerca está una aproximación del valor verdadero** (la inexactitud mide el alejamiento respecto del valor real).
 
 ### ¿Qué combinaciones pueden darse? (exactos / inexactos, precisos / imprecisos)
-Según la analogía del tiro al blanco: inexacto e impreciso; exacto en promedio pero impreciso; inexacto pero preciso; o exacto y preciso (centrado en el valor real y con poca dispersión).
+Pueden darse cuatro combinaciones: inexactos e imprecisos; exactos e imprecisos; inexactos y precisos; o exactos y precisos.

@@ -3,11 +3,7 @@
 ## 1. Diferenciación numérica
 
 ### ¿Qué se evalúa y a partir de qué datos?
-La **diferenciación numérica** evalúa la derivada $f'(x)$ (o derivadas de orden superior) a partir de **valores discretos** de $f(x)$, sin derivar analíticamente su expresión. Partiendo de la definición clásica:
-
-$$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
-
-al tomar un incremento finito $h > 0$, se aproxima la derivada mediante la pendiente de una recta secante.
+La **diferenciación numérica** evalúa la derivada $f'(x)$ (o derivadas de orden superior) a partir de **valores discretos** de $f(x)$, sin derivar analíticamente su expresión. Partiendo de la definición de derivada como límite, al tomar un incremento finito $h > 0$, se aproxima la derivada mediante la pendiente de una recta secante.
 
 ### ¿Cuáles son las tres variantes geométricas (avanzada, atrasada y centrada)?
 Según los puntos utilizados alrededor de $x$:
@@ -27,12 +23,8 @@ $$f(x_{i+1}) = f(x_i) + f'(x_i)h + \frac{f''(x_i)}{2!}h^2 + \dots + \frac{f^{(n)
 donde $\xi$ está entre $x_i$ y $x_{i+1}$.
 
 - **Fórmula avanzada:** desarrollando $f(x+h)$ hasta el resto de segundo orden y despejando $f'(x)$:
-  $$f(x+h) = f(x) + f'(x)h + \frac{f''(\xi)}{2!}h^2 \implies f'(x) = \frac{f(x+h) - f(x)}{h} - \frac{f''(\xi)}{2!}h = \frac{f(x+h) - f(x)}{h} - O(h)$$
-  Error de truncamiento de **orden 1**, **$O(h)$**.
-
-- **Fórmula atrasada:** desarrollando $f(x-h)$ y despejando $f'(x)$:
-  $$f(x-h) = f(x) - f'(x)h + \frac{f''(\xi)}{2!}h^2 \implies f'(x) = \frac{f(x) - f(x-h)}{h} + \frac{f''(\xi)}{2!}h = \frac{f(x) - f(x-h)}{h} + O(h)$$
-  Error de truncamiento de **orden 1**, **$O(h)$**.
+  $$f(x+h) = f(x) + f'(x)h + \frac{f''(\varepsilon)}{2!}h^2 \implies f'(x) = \frac{f(x+h) - f(x)}{h} - \frac{f''(\varepsilon)}{2!}h$$
+  Error de **orden 1** u orden $h$, **$O(h)$**.
 
 - **Fórmula centrada:** desarrollando $f(x+h)$ y $f(x-h)$ hasta el resto de tercer orden:
   $$f(x+h) = f(x) + f'(x)h + \frac{f''(x)}{2!}h^2 + \frac{f'''(\xi_1)}{3!}h^3$$
@@ -40,18 +32,14 @@ donde $\xi$ está entre $x_i$ y $x_{i+1}$.
   Restando miembro a miembro y suponiendo $f'''$ continua (existe $\varepsilon$ entre $x-h$ y $x+h$ tal que $f'''(\xi_1) + f'''(\xi_2) = 2f'''(\varepsilon)$):
   $$f(x+h) - f(x-h) = 2hf'(x) + \left(f'''(\xi_1) + f'''(\xi_2)\right)\frac{h^3}{3!} = 2hf'(x) + 2f'''(\varepsilon)\frac{h^3}{3!}$$
   Dividiendo por $2h$:
-  $$f'(x) = \frac{f(x+h) - f(x-h)}{2h} - f'''(\varepsilon)\frac{h^2}{3!} = \frac{f(x+h) - f(x-h)}{2h} - O(h^2)$$
-  Error de truncamiento de **orden 2**, **$O(h^2)$**.
+  $$f'(x) = \frac{f(x+h) - f(x-h)}{2h} - f'''(\varepsilon)\frac{h^2}{3!}$$
+  Error de **orden 2**, **$O(h^2)$** *(y análogamente, la fórmula atrasada resulta de orden $O(h)$)*.
 
 ### ¿Por qué la fórmula centrada es más precisa?
 Al restar los desarrollos en $x+h$ y $x-h$, los términos de potencia par —en particular $\frac{f''(x)}{2!}h^2$— tienen igual signo y **se cancelan exactamente**, pasando el error principal de $O(h)$ a $O(h^2)$. Para $h < 1$, se cumple $h^2 \ll h$, por lo que resulta más precisa que las fórmulas avanzada y atrasada.
 
 ### ¿Qué ocurre con el error al disminuir $h$?
-Al reducir $h$ intervienen dos errores opuestos:
-1. **Error de truncamiento:** disminuye al reducir $h$ (proporcional a $h$ o $h^2$).
-2. **Error de redondeo:** para $h$ muy pequeño, $f(x+h)$ y $f(x)$ son casi iguales; su resta produce **cancelación de cifras significativas**, amplificada al dividir por $h$.
-
-Por ello, al disminuir $h$, el error total **baja inicialmente**, alcanza un mínimo y **luego vuelve a crecer** dominado por el redondeo. En el ejemplo del apunte (derivada de $e^x$ en $x=1$, valor exacto $2{,}71828182845905$), el error baja desde $-0{,}14056$ en $h = 10^{-1}$ hasta un mínimo de $5{,}1 \times 10^{-10}$ en $h = 10^{-8}$, y desde $h = 10^{-9}$ crece hasta $0{,}05375$ en $h = 10^{-14}$.
+El error **disminuye con $h$ al principio, pero hay un momento en que aumenta**. En el ejemplo del apunte (derivada de $e^x$ en $x=1$, valor exacto $2{,}71828182845905$), el error baja desde $-0{,}14056$ en $h = 10^{-1}$ hasta un mínimo de $5{,}1 \times 10^{-10}$ en $h = 10^{-8}$, y desde $h = 10^{-9}$ vuelve a crecer hasta $0{,}05375$ en $h = 10^{-14}$.
 
 ---
 
@@ -89,7 +77,7 @@ $$h f'(x_n) = \nabla f(x_n) + \frac{1}{2}\nabla^2 f(x_n) + \frac{1}{3}\nabla^3 f
 $$h^2 f''(x_n) = \nabla^2 f(x_n) + \nabla^3 f(x_n) + \frac{11}{12}\nabla^4 f(x_n) + \dots$$
 
 ### ¿De qué depende la precisión de la derivada?
-Depende de la fórmula de interpolación elegida (Newton-Gregory ascendente/descendente, Gauss, Lagrange, Bessel, etc.) según la **posición de $x$ en la tabla** (ascendente al inicio, descendente al final, centradas en el medio), del paso $h$ y de la cantidad de diferencias consideradas.
+Depende de la fórmula de interpolación elegida (Newton-Gregory ascendente/descendente, Gauss, Lagrange, Bessel, etc.) según la **posición relativa del valor de la variable** para el cual se desea calcular la derivada.
 
 ---
 
@@ -132,7 +120,7 @@ Suponiendo $x_k = x_0 + kh$ y $f_k = f(x_k)$:
 ### ¿De qué depende el error de cada regla? ¿Por qué no se utilizan fórmulas de orden muy elevado?
 - **Dependencia del error:** depende de **potencias de $h$** ($h^3, h^5, h^7$) y de derivadas de orden superior de $f$ evaluadas en un punto intermedio $\zeta$ del intervalo.
 - **Simpson:** destaca por su **alta relación precisión/coste**.
-- **Fórmulas de orden muy elevado:** no se usan porque aparecen **coeficientes negativos**, generando errores de redondeo por cancelación.
+- **Fórmulas de orden muy elevado:** no se usan porque aparecen **coeficientes negativos**, que dan lugar a **problemas numéricos**.
 
 ---
 
@@ -156,14 +144,14 @@ Sumando las áreas parciales, las ordenadas interiores aparecen dos veces:
 $$I = \int_{x_0}^{x_n} f(x)\,dx \cong \frac{h}{2}\left(y_0 + 2y_1 + 2y_2 + \dots + 2y_{n-1} + y_n\right)$$
 
 ### ¿Cómo se estima el error? ¿Cuándo la regla es exacta?
-- **Error local (una aplicación):** $E_t = -\frac{1}{12}f''(\xi)(b - a)^3 = -\frac{h^3}{12}f''(\xi)$, con $\xi \in (a, b)$.
-- **Error múltiple ($n$ franjas):** $E_a = -\frac{(b - a)^3}{12n^2}\,\bar{f}''$, donde $\bar{f}''$ es el promedio de la segunda derivada en $[a, b]$.
-- **Exactitud:** es **exacta** para polinomios de grado $\le 1$ ($f''(x) = 0 \implies E_t = 0$); si hay curvatura ($f'' \neq 0$), hay error.
+- **Error local (una aplicación):** $E_t = -\frac{1}{12}f''(\xi)(b - a)^3$, con $\xi \in (a, b)$.
+- **Error múltiple:** se estima mediante la fórmula del error de aplicación múltiple (usando el promedio $\bar{f}''$ de la segunda derivada en $[a, b]$).
+- **Exactitud:** es **exacta** si la función es lineal ($f''(x) = 0 \implies E_t = 0$); para funciones con curvatura ($f'' \neq 0$), hay error.
 
 ### ¿Qué ventajas y limitaciones tiene? ¿Cómo mejora al aumentar el número de segmentos?
-- **Ventajas:** simple de implementar; admite cualquier $n \ge 1$.
-- **Limitaciones:** error global grande ($O(h^2)$) al reemplazar la curva por una poligonal; insuficiente para alta precisión.
-- **Convergencia al aumentar $n$:** el error decrece proporcionalmente a $1/n^2$. En la Tabla 21.1 del apunte para $f(x) = 0{,}2 + 25x - 200x^2 + 675x^3 - 900x^4 + 400x^5$ en $[0; 0{,}8]$ (valor exacto $1{,}640533$), con $n=2$ el error relativo es $34{,}9\%$ y con $n=10$ baja a $1{,}6\%$.
+- **Ventajas:** precisión suficientemente buena cuando no se requiere una aproximación de orden elevado.
+- **Limitaciones:** reemplaza la curva por una poligonal (discretización), insuficiente para alta precisión.
+- **Convergencia al aumentar $n$:** al aumentar el número de segmentos el error relativo disminuye notablemente. En la Tabla 21.1 del apunte para $f(x) = 0{,}2 + 25x - 200x^2 + 675x^3 - 900x^4 + 400x^5$ en $[0; 0{,}8]$ (valor exacto $1{,}640533$), con $n=2$ el error relativo es $34{,}9\%$ y con $n=10$ baja a $1{,}6\%$.
 
 ---
 
@@ -208,11 +196,10 @@ donde:
 - **$P = y_2 + y_4 + \dots + y_{n-2}$:** suma de ordenadas interiores de índice par.
 
 ### ¿Cómo se acota el error?
-- **Error local (una aplicación, 2 franjas):** $E = -\frac{h^5}{90}f^{(iv)}(\xi)$ *(exacta hasta grado 3, pues $f^{(iv)} \equiv 0$)*.
-- **Aplicación múltiple:** error global **$O(h^4)$**, acotado por $|E| \le \frac{b-a}{180}h^4 \max_{x\in[a,b]} |f^{(iv)}(x)|$.
+- **Error:** $E = -\frac{h^5}{90}f^{(iv)}(\zeta)$.
 
 ### ¿Qué ventajas y limitaciones tiene?
-- **Ventajas:** excelente relación precisión/coste (orden $O(h^4)$ con las mismas evaluaciones que trapecios).
+- **Ventajas:** muy utilizada para determinaciones expeditivas, con alta relación precisión/coste.
 - **Limitaciones:** exige $n$ **par** (cantidad impar de puntos) y abscisas **equidistantes**.
 
 ---
@@ -220,7 +207,7 @@ donde:
 ## 8. Regla de Simpson 3/8
 
 ### ¿Cuándo se utiliza?
-Se aplica cuando $n = 3$ (o múltiplo de $3$), o combinada con Simpson 1/3 separando 3 franjas cuando $n$ es impar.
+Se aplica cuando el número $n$ de franjas es **impar** (combinada con Simpson 1/3 separando 3 franjas para las primeras 3 y dejando un número par para Simpson 1/3).
 
 ### ¿Cómo se deduce la fórmula (parábola cúbica por cuatro puntos)?
 Se aproximan cuatro puntos equidistantes $A_0, A_1, A_2, A_3$ mediante una **parábola cúbica** $y = ax^3 + bx^2 + cx + d$, ubicando el eje $y$ en el punto medio entre $A_1$ y $A_2$ (Figura 8.3):
@@ -229,42 +216,31 @@ Se aproximan cuatro puntos equidistantes $A_0, A_1, A_2, A_3$ mediante una **par
 
 $$x_0 = -\frac{3h}{2}, \qquad x_1 = -\frac{h}{2}, \qquad x_2 = \frac{h}{2}, \qquad x_3 = \frac{3h}{2}$$
 
-Integrando en $\left[-\frac{3h}{2}; \frac{3h}{2}\right]$, los términos impares ($ax^4/4$ y $cx^2/2$ en la primitiva son pares y se anulan; los de $bx^3/3$ y $dx$ se duplican):
+Integrando en $\left[-\frac{3h}{2}; \frac{3h}{2}\right]$:
 
-$$I = \int_{-\frac{3h}{2}}^{\frac{3h}{2}} (ax^3 + bx^2 + cx + d)\,dx = \left[\frac{ax^4}{4} + \frac{bx^3}{3} + \frac{cx^2}{2} + dx\right]_{-\frac{3h}{2}}^{\frac{3h}{2}} = \frac{2 \cdot 3^3 b h^3}{3 \cdot 2^3} + \frac{2 \cdot 3 d h}{2} = \frac{9bh^3}{4} + 3dh$$
+$$I = \int_{-\frac{3h}{2}}^{\frac{3h}{2}} (ax^3 + bx^2 + cx + d)\,dx = \left[\frac{ax^4}{4} + \frac{bx^3}{3} + \frac{cx^2}{2} + dx\right]_{-\frac{3h}{2}}^{\frac{3h}{2}} = \frac{9bh^3}{4} + 3dh$$
 
-Imponiendo que pase por $(x_i, y_i)$:
-
-$$\begin{pmatrix} -\frac{27h^3}{8} & \frac{9h^2}{4} & -\frac{3h}{2} & 1 \\ -\frac{h^3}{8} & \frac{h^2}{4} & -\frac{h}{2} & 1 \\ \frac{h^3}{8} & \frac{h^2}{4} & \frac{h}{2} & 1 \\ \frac{27h^3}{8} & \frac{9h^2}{4} & \frac{3h}{2} & 1 \end{pmatrix} \begin{pmatrix} a \\ b \\ c \\ d \end{pmatrix} = \begin{pmatrix} y_0 \\ y_1 \\ y_2 \\ y_3 \end{pmatrix}$$
-
-Resolviendo el sistema:
+Planteando el sistema para $y_0, y_1, y_2, y_3$ en $x_0, x_1, x_2, x_3$ y resolviendo para $a, b, c, d$:
 
 $$a = \frac{-y_0 + 3y_1 - 3y_2 + y_3}{6h^3}, \qquad b = \frac{y_0 - y_1 - y_2 + y_3}{4h^2}, \qquad c = \frac{y_0 - 27y_1 + 27y_2 - y_3}{24h}, \qquad d = \frac{-y_0 + 9y_1 + 9y_2 - y_3}{16}$$
 
-Reemplazando $b = \frac{2(y_0 + y_3) - 2(y_1 + y_2)}{8h^2}$ y $d = \frac{9(y_1 + y_2) - (y_0 + y_3)}{16}$ en $I$:
+Reemplazando $b = \frac{2(y_0 + y_3) - 2(y_1 + y_2)}{8h^2}$ y $d = \frac{9(y_1 + y_2) - (y_0 + y_3)}{16}$ en $I$ resulta la **Regla de los Tres Octavos de Simpson** (ec. 8.26):
 
-$$I = \frac{9h^3}{4}\left[\frac{2(y_0 + y_3) - 2(y_1 + y_2)}{8h^2}\right] + \frac{3h}{16}\left[9(y_1 + y_2) - (y_0 + y_3)\right]$$
-
-Operando algebraicamente resulta la **Regla de los Tres Octavos de Simpson**:
-
-$$I = \int_{-\frac{3h}{2}}^{\frac{3h}{2}} f(x)\,dx \cong \frac{3h}{8}\left(y_0 + 3y_1 + 3y_2 + y_3\right)$$
+$$I = \int_{-\frac{3h}{2}}^{\frac{3h}{2}} f(x)\,dx = \frac{3h}{8}\left(y_0 + 3y_1 + 3y_2 + y_3\right)$$
 
 ### ¿Cómo se acota el error?
-- **Error local (una aplicación, 3 franjas):** $E = -\frac{3h^5}{80}f^{(iv)}(\xi)$, mismo orden ($O(h^5)$ local / $O(h^4)$ global) que Simpson 1/3.
-- **Restricciones:** requiere **3 franjas (4 puntos)** equidistantes por aplicación ($n$ **múltiplo de 3** en aplicación múltiple).
+- **Error:** $E = -\frac{3h^5}{80}f^{(iv)}(\zeta)$.
 
 ---
 
 ## 9. Métodos combinados
 
 ### ¿En qué consiste combinar las reglas?
-Cuando $n$ es impar y no múltiplo de 3 ($n \ge 5$), en lugar de usar trapecios en el tramo sobrante, se **dividen las franjas en subintervalos compatibles** y se suman **Simpson 1/3** y **Simpson 3/8**.
+Cuando $n$ es impar, en lugar de usar trapecios (que produce un gran error por truncamiento), se combinan **Simpson 1/3** y **Simpson 3/8** sobre los segmentos disponibles.
 
 ### ¿Cómo se combinan Simpson 1/3 y 3/8 según el número de franjas?
 - **$n$ par ($n+1$ puntos impar):** se aplica **Simpson 1/3** en todo el intervalo.
-- **$n = 3$ (4 puntos):** se aplica **Simpson 3/8**.
-- **$n$ impar con $n \ge 5$:** al restar 3 franjas queda $n - 3$ **par**; se aplica **Simpson 3/8** a 3 franjas (4 puntos) y **Simpson 1/3** a las $n - 3$ restantes. Ejemplos: con **$n = 5$** ($6$ puntos), Simpson 1/3 a las primeras 2 franjas y Simpson 3/8 a las últimas 3; con **$n = 47$** ($48$ puntos), Simpson 3/8 a las primeras 3 y Simpson 1/3 a las 44 restantes; con **$10$ puntos ($n = 9$)**, Simpson 3/8 tres veces ($3 + 3 + 3$) o bien 6 franjas con Simpson 1/3 y 3 con Simpson 3/8.
-- **$n = 1$:** único caso donde se usa la regla del trapecio, ya que degrada la precisión.
+- **$n$ impar:** al quitar $3$ franjas queda $n - 3$ **par**; se aplica **Simpson 3/8** a $3$ franjas (4 puntos) y **Simpson 1/3** a las $n - 3$ restantes. Ejemplos del apunte: con **$n = 5$**, Simpson 1/3 a las primeras 2 franjas y Simpson 3/8 a las últimas 3; con **$n = 47$**, Simpson 3/8 a las primeras 3 y Simpson 1/3 a las 44 restantes.
 
 ### ¿Qué ventajas tiene frente al método de trapecios?
-- **Precisión uniforme:** al combinar **Simpson 1/3 y Simpson 3/8** —ambas de orden global $O(h^4)$— se mantiene alta precisión en todo $[a, b]$ sin introducir el error $O(h^2)$ del trapecio.
+- Al combinar **Simpson 1/3 y Simpson 3/8**, se evita el enorme error por truncamiento de trapecios y se obtiene una estimación del **error de tercer orden** para todo el intervalo.

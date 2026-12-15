@@ -7,8 +7,11 @@ Una **ecuación diferencial ordinaria (EDO) de orden $n$** relaciona la variable
 
 $$F\left(x, y, y', y'', \dots, y^{(n)}\right) = 0$$
 
-- **Significado de cada palabra:** **ecuación** (igualdad cuya incógnita es una **función** $y = f(x)$, no un número), **diferencial** (contiene **derivadas** de la función buscada) y **ordinaria** (existe **una sola variable independiente**; con más de una, serían *ecuaciones en derivadas parciales*).
-- **Orden:** orden de la **derivada superior** de la función incógnita que aparece en la ecuación (ej.: $y'' + y = 0$ es de orden 2; $y' = y$ es de orden 1).
+**Significado de cada palabra:** 
+* **ecuación** (igualdad cuya incógnita es una **función** $y = f(x)$, no un número), 
+* **diferencial** (contiene **derivadas** de la función buscada) y 
+* **ordinaria** (existe **una sola variable independiente**; con más de una, serían *ecuaciones en derivadas parciales*).
+**Orden:** orden de la **derivada superior** de la función incógnita que aparece en la ecuación (ej.: $y'' + y = 0$ es de orden 2; $y' = y$ es de orden 1).
 
 En los métodos numéricos se trabaja principalmente con EDOs de primer orden y primer grado en forma explícita:
 
@@ -63,8 +66,6 @@ $$y(x_1) - y(x_0) = y_1 - y_0 \cong y'_0\,h$$
 
 Despejando $y_1$:
 $$y_1 = y_0 + y'_0\,h$$
-
-*(Equivale a reemplazar la derivada por la diferencia finita hacia adelante $y'_0 \approx \frac{y_1 - y_0}{h}$).*
 
 Con $y_1$ se calcula $y'_1 = f(x_1; y_1)$ para obtener $y_2 = y_1 + y'_1\,h$, y generalizando resulta la **fórmula de integración hacia adelante de Euler**:
 $$y_{n+1} = y_n + y'_n\,h = y_n + f(x_n; y_n)\,h$$
@@ -124,24 +125,6 @@ $$\begin{aligned}
 - El error por truncamiento en cada paso es de orden:
   $$E = O(h^3)$$
 - **Mejora respecto de Euler:** gana un orden de precisión completo ($O(h^3)$ frente a $O(h^2)$), ya que el promedio de pendientes en ambos extremos (regla del trapecio) compensa gran parte de la curvatura ignorada por Euler.
-
-### Ejemplo
-Resolver un paso de $y' = \dfrac{6x^2}{y}$ con $x_0 = 4$, $y_0 = 16$ y $h = 0{,}1$ (llevando a $x_1 = 4{,}1$):
-
-1. **Pendiente inicial:** $y'_0 = \frac{6 \cdot 4^2}{16} = \frac{96}{16} = 6$.
-2. **Predicción (Euler):**
-   $$P(y_1) = 16 + 6 \cdot 0{,}1 = 16{,}6$$
-   *(Este sería el resultado final de Euler simple).*
-3. **Pendiente predicha:**
-   $$P(y'_1) = \frac{6 \cdot (4{,}1)^2}{16{,}6} = \frac{100{,}86}{16{,}6} \approx 6{,}075904$$
-4. **Primera corrección:**
-   $$C(y_1)^{(1)} = 16 + \frac{6 + 6{,}075904}{2} \cdot 0{,}1 \approx 16{,}603795$$
-5. **Segunda corrección (iteración):**
-   $$C(y'_1)^{(1)} = \frac{100{,}86}{16{,}603795} \approx 6{,}074515$$
-   $$C(y_1)^{(2)} = 16 + \frac{6 + 6{,}074515}{2} \cdot 0{,}1 \approx 16{,}603726$$
-
-Como $\left|16{,}603726 - 16{,}603795\right| = 0{,}000069 < 0{,}0001$, el proceso se detiene.
-*(Comparación: la solución exacta es $y(x) = 2x^{3/2}$, que en $x = 4{,}1$ vale $16{,}603734$; Euler simple daba $16{,}600000$ y Euler modificado logra $16{,}603726$).*
 
 ---
 
@@ -223,9 +206,7 @@ Siguiendo el mismo procedimiento hasta $h^3$ o $h^4$:
   k_4 &= h\,f(x_i + h;\; y_i + k_3)
   \end{aligned}$$
 
-**Interpretación de las pendientes:**
-- **RK2:** $k_1/h$ es la pendiente inicial $(x_i, y_i)$ y $k_2/h$ la pendiente estimada al final $(x_i+h, y_i+k_1)$ (dos áreas rectangulares bajo $y'$ cuyo promedio aproxima la integral).
-- **RK4:** $k_1/h$ evalúa la pendiente al inicio ($x_i$); $k_2/h$ y $k_3/h$ dan dos estimaciones sucesivas de la pendiente en el punto medio ($x_i + h/2$) usando $k_1$ y $k_2$ respectivamente; y $k_4/h$ evalúa la pendiente al final ($x_i + h$) usando $k_3$. La fórmula $\frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4)$ realiza un **promedio ponderado** dando doble peso al punto medio.
+**Interpretación geométrica (RK2):** en el plano $(x, Y')$, $k_1$ y $k_2$ representan **áreas rectangulares** bajo la curva $Y'$ cuyo promedio $\frac{1}{2}(k_1 + k_2)$ aproxima la integral entre $x_i$ y $x_i + h$ (en RK4 intervienen cuatro términos $k_1, k_2, k_3, k_4$ evaluados en $x_i$, $x_i + h/2$ y $x_i + h$).
 
 ### ¿Qué error tiene cada orden?
 - **1er orden (Euler):** $E = O(h^2)$
@@ -236,14 +217,14 @@ Siguiendo el mismo procedimiento hasta $h^3$ o $h^4$:
 
 ### ¿Qué ventajas y limitaciones tiene?
 - **Ventajas:** empiezan por sí mismos; permiten alcanzar teóricamente cualquier precisión aumentando $n$; fáciles de programar (RK4 es estándar en ingeniería); se extienden directamente a sistemas de EDOs y EDOs de orden superior.
-- **Limitaciones:** requieren evaluar $f(x; y)$ varias veces por paso en puntos cercanos, resultando **más lentos** que métodos multipaso de igual orden (Milne, Hamming); además, es **difícil estimar el error por paso** en soluciones intermedias de orden superior.
+- **Limitaciones:** requieren evaluar $f(x; y)$ varias veces por paso en puntos cercanos, resultando **más lentos** que otros métodos de precisión comparable; además, es **difícil estimar el error por paso** en soluciones intermedias de orden superior.
 
 ---
 
 ## 5. Método de Milne
 
 ### ¿Qué significa que no empiece por sí mismo? ¿Cómo se obtienen los valores iniciales?
-Los métodos que **no empiezan por sí mismos** (multipaso) requieren conocer **más de un punto previo** (en general 3, 4 o más) para iniciar la integración.
+Los métodos que **no empiezan por sí mismos** requieren conocer **más de un punto previo** (en general 3, 4 o más) para iniciar la integración.
 
 El **método de Milne** necesita **cuatro valores iniciales**: $y_0, y_1, y_2, y_3$ (y sus derivadas $y'_0, y'_1, y'_2, y'_3$). Dado $(x_0; y_0)$, los puntos $y_1, y_2, y_3$ se obtienen previamente mediante **serie de Taylor** alrededor de $x_0$ (si se conocen las derivadas sucesivas) o **Runge-Kutta** (típicamente RK4, por empezar por sí mismo y tener alta precisión).
 
@@ -293,7 +274,7 @@ $$|E| \le \frac{1}{90}\,h^5\,\max_{\theta \in [x_{i-3},\,x_{i-1}]} \left|f^{IV}(
 
 ### ¿Qué ventajas y limitaciones tiene? ¿Cómo se generaliza?
 - **Ventajas:** menor tiempo de procesamiento que RK4 (con el mismo orden $O(h^5)$) y estimación del error más sencilla y precisa.
-- **Limitaciones:** no empieza por sí mismo; en intervalos muy largos puede presentar **inestabilidad** (en cuyo caso se recurre al método de Hamming).
+- **Limitaciones:** no empieza por sí mismo; requiere varios valores iniciales calculados previamente.
 - **Generalización (6 franjas):** usar más franjas aumenta la precisión a costa de más puntos iniciales:
   $$P(y_{i+1}) = y_{i-5} + \frac{3}{10}h\left[11y'_{i-4} - 14y'_{i-3} + 26y'_{i-2} - 14y'_{i-1} + 11y'_i\right]$$
   $$C(y_{i+1}) = y_{i-3} + \frac{2}{45}h\left[7y'_{i-3} + 32y'_{i-2} + 12y'_{i-1} + 32y'_i + 7P(y'_{i+1})\right]$$
@@ -319,7 +300,7 @@ Sea la EDO $y' = f(x; y)$ y sea $f_y = \frac{\partial f}{\partial y}$:
 
 ### ¿Cómo se comporta el error según el signo de $f_y$?
 - **$f_y < 0$:** la solución tiende asintóticamente a un valor estable o a cero (ej.: $y = A e^{-x}$). Un método estable hace disminuir la magnitud del error total; si además interesa la precisión cerca de cero, se requiere **estabilidad relativa**, es decir, que el error total disminuya más rápido que la solución (si $y = A e^{-x}$ y $E = B e^{-mx}$, debe cumplirse **$m > 1$**).
-- **$f_y > 0$:** **no se define estabilidad absoluta** porque tanto la solución (ej.: $y = A e^x$) como el error total crecen exponencialmente ($E = B e^{mx}$). En rangos extendidos se exige **estabilidad relativa** (**$m < 1$**), para que el error total crezca más lento que la solución.
+- **$f_y > 0$:** **no se define estabilidad** porque tanto la solución (ej.: $y = A e^x$) como el error total crecen exponencialmente ($E = B e^{mx}$). En rangos extendidos se exige **estabilidad relativa** (**$m < 1$**), para que el error total crezca más lento que la solución.
 
 *Nota práctica:* Con $h$ suficientemente pequeño la propagación no suele ser un problema en intervalos cortos, pero en **intervalos muy grandes** son indispensables métodos estables o relativamente estables (como **Hamming**, estable y relativamente estable para $f_y < 0$ con $h < \frac{0{,}75}{|f_y|}$, y relativamente estable para $f_y > 0$ con $h < \frac{0{,}4}{f_y}$).
 
@@ -337,7 +318,7 @@ El error total en cualquier paso proviene de tres fuentes (además de posibles *
 
 ### ¿Cómo se controla el error total? ¿Por qué no conviene un paso demasiado pequeño?
 - **Control del error total:** la única forma de controlarlo por paso es **controlar el error por truncamiento** (mediante el orden del método y el tamaño de $h$); al reducirse el truncamiento por paso, disminuye el error total.
-- **Por qué no conviene un $h$ demasiado pequeño:** primero, si los datos iniciales tienen **errores inherentes**, carece de sentido calcular con mayor precisión que la justificada por los datos; segundo, un $h$ excesivamente pequeño multiplica el **número de pasos**, aumentando el **error por redondeo acumulado** y el tiempo de procesamiento, lo que puede empeorar el error total.
+- **Por qué no conviene un $h$ demasiado pequeño:** primero, si los datos iniciales tienen **errores inherentes**, carece de sentido calcular con mayor precisión que la justificada por los datos; segundo, un $h$ excesivamente pequeño multiplica el **número de pasos**, aumentando el **error por redondeo acumulado**.
 
 ---
 

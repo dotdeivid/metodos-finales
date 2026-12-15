@@ -3,7 +3,7 @@
 ## 1. Interpolación numérica
 
 ### ¿Qué es interpolar? ¿Cuándo se interpola?
-Dados $n+1$ valores $y_0; y_1; \dots; y_n$ de $f(x)$ para abscisas distintas $x_0; x_1; \dots; x_n$, **interpolar** es estimar $y$ para un $x \in [x_0; x_n]$ que **no figura en la tabla**. *(Fuera de $[x_0; x_n]$ es extrapolación).*
+Dados $n+1$ valores $y_0; y_1; \dots; y_n$ de $f(x)$ para abscisas distintas $x_0; x_1; \dots; x_n$, **interpolar** es estimar $y$ para un $x \in [x_0; x_n]$ que **no figura explícitamente en la tabla**.
 
 ### ¿Por qué existe uno y solo un polinomio de grado a lo sumo $n$ que pasa por $n + 1$ puntos?
 > **Teorema fundamental:** Dados $n+1$ puntos $A_0(x_0, y_0), A_1(x_1, y_1), \dots, A_n(x_n, y_n)$ con **abscisas distintas**, existe un **único polinomio** $P_n(x)$ de grado **a lo sumo $n$** que pasa por todos esos puntos.
@@ -12,7 +12,7 @@ Dados $n+1$ valores $y_0; y_1; \dots; y_n$ de $f(x)$ para abscisas distintas $x_
 
 ![Casos particulares de interpolación polinomial (pág. 6)](../imagenes/u5_casos_particulares_pag6-06.png)
 
-- **Por qué es único:** $P_n(x) = c_0 + c_1 x + \dots + c_n x^n$ tiene $n+1$ coeficientes; al imponer $P_n(x_i) = y_i$ ($i = 0, \dots, n$), se obtiene un sistema lineal con matriz de Vandermonde no singular (por ser todos los $x_i$ distintos), lo que garantiza solución única.
+- **Por qué es único:** la parábola (polinomio) $P_n(x)$ de grado a lo sumo $n$ queda unívocamente determinada al imponer que pase por los $n+1$ puntos $A_0, A_1, \dots, A_n$ con abscisas distintas.
 - **Interpretación gráfica (Figura 7.1):** $P_n(x)$ pasa exactamente por $A_0, A_1, \dots, A_n$ sobre $[x_0; x_n]$, asignando a cualquier $x \in [x_0; x_n]$ el valor aproximado $y \approx P_n(x)$.
 
 ![Interpolación numérica — Figura 7.1 (pág. 7)](../imagenes/u5_fig7_1_pag7-07.png)
@@ -21,7 +21,7 @@ Dados $n+1$ valores $y_0; y_1; \dots; y_n$ de $f(x)$ para abscisas distintas $x_
 | Característica | Tablas con valores equidistantes | Tablas con valores no equidistantes |
 | :--- | :--- | :--- |
 | **Espaciamiento** | Paso constante: $x_1 - x_0 = x_2 - x_1 = \dots = x_n - x_{n-1} = h$. | Incremento variable entre abscisas consecutivas ($x_{k+1} - x_k \neq \text{cte}$). |
-| **Origen típico** | Tablas matemáticas o mediciones regulares. | Tablas experimentales o por interpolación inversa. |
+| **Origen típico** | Caso más frecuente. | Tablas experimentales o por interpolación inversa. |
 | **Métodos aplicables** | **Newton-Gregory** (ascendente y descendente), **Gauss**, **Lagrange** con coeficientes lagrangianos. | **Fórmula de Lagrange** e **Interpolación Parabólica Progresiva**. |
 
 ---
@@ -50,7 +50,7 @@ En tablas con valores **equidistantes** de paso $h$, cada columna de **diferenci
 | $4$ | $16$ | | | |
 
 ### ¿Hasta cuándo se completa la tabla?
-Hasta obtener diferencias **nulas** ($\Delta^3 y = 0$ en $y = x^2$), **despreciables** para la precisión buscada o hasta agotar los puntos (con $n+1$ puntos se llega como máximo a $\Delta^n y_0$).
+Hasta llegar a diferencias cuyos valores son **nulos** o **poco significativos en valor absoluto** para la precisión buscada.
 
 ---
 
@@ -86,13 +86,13 @@ Como $x_k = x_0 + kh$, los factores quedan $x - x_0 = hu$, $x - x_1 = h(u - 1)$,
 
 $$P_n(x) = P_n(x_0 + hu) = y_0 + u\,\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \frac{u(u-1)(u-2)}{3!}\Delta^3 y_0 + \dots + \frac{u(u-1)\dots(u-n+1)}{n!}\Delta^n y_0$$
 
-Con números combinatorios generalizados $\binom{u}{0} = 1$, $\binom{u}{i} = \dfrac{u(u-1)\dots(u-i+1)}{i!}$ y $\Delta^0 y_0 = y_0$, se escribe en forma compacta (ec. 7.6):
+Con números combinatorios $\binom{u}{0} = 1$, $\binom{u}{i} = \dfrac{u(u-1)\dots(u-i+1)}{i!}$ y $\Delta^0 y_0 = y_0$, se escribe en forma compacta (ec. 7.6):
 
 $$P_n(x) = \binom{u}{0} y_0 + \binom{u}{1}\Delta y_0 + \binom{u}{2}\Delta^2 y_0 + \dots + \binom{u}{n}\Delta^n y_0 = \sum_{i=0}^{n} \binom{u}{i}\Delta^i y_0$$
 
 ### ¿Cuándo conviene utilizarla? ¿Qué ventajas y limitaciones tiene?
 - **Cuándo conviene:** en tablas **equidistantes** cuando $x$ está **próximo al inicio** ($x_0$), pues emplea la diagonal superior ($\Delta y_0, \Delta^2 y_0, \dots$).
-- **Ventajas:** cálculos simples una vez armada la tabla; construcción incremental (para subir el grado basta agregar el término siguiente sin recalcular los anteriores) y permite truncar cuando $\Delta^k y_0$ es nula o despreciable.
+- **Ventajas:** cálculos simples una vez armada la tabla y permite truncar cuando $\Delta^k y_0$ es nula o despreciable.
 - **Limitaciones:** exige equidistancia ($h$ constante); si $x$ está cerca de $x_n$ conviene Newton-Gregory descendente (o Gauss en el sector medio).
 
 ---
@@ -138,8 +138,8 @@ $$y = \frac{y_2 - 2y_1 + y_0}{2h^2}x^2 + \frac{y_2 - y_0}{2h}x + y_1$$
 ### ¿Qué ventajas y limitaciones tiene cada una?
 | Método | Ventajas | Limitaciones |
 | :--- | :--- | :--- |
-| **Lineal** | Simple; solo necesita $2$ puntos. | Ignora la curvatura; el error crece si $h$ es grande o la función es muy curva. |
-| **Cuadrática** | Modela la curvatura local con $3$ puntos y mejora la precisión respecto de la lineal (ej. $\ln 2$). | Requiere $3$ puntos; la forma centrada supone equidistancia; no capta cambios de concavidad. |
+| **Lineal** | Útil cuando $\Delta^2, \Delta^3, \dots$ son nulas o despreciables. | Reemplaza la curva por una poligonal de segmentos de recta. |
+| **Cuadrática** | Mejora la precisión respecto de la lineal (ej. $\ln 2$). | Requiere $3$ puntos equidistantes en la forma centrada. |
 
 ---
 
@@ -221,8 +221,8 @@ $$f(x) = f(x_0 + hu) = L_{-1}f_{-1} + L_0 f_0 + L_1 f_1 + L_2 f_2$$
 
 $$L_{-1} = -\frac{u(u-1)(u-2)}{6}, \quad L_0 = \frac{(u+1)(u-1)(u-2)}{2}, \quad L_1 = -\frac{(u+1)u(u-2)}{2}, \quad L_2 = \frac{(u+1)u(u-1)}{6}$$
 
-- **Ventajas:** apta para tablas **no equidistantes**, no requiere tabla de diferencias y tiene estructura simétrica fácil de programar.
-- **Limitaciones:** todos los términos tienen el mismo grado $n$; solo brinda una cota global del error (no término a término); agregar un nuevo punto obliga a **rehacer todo el cálculo**.
+- **Ventajas:** apta para tablas **no equidistantes**.
+- **Limitaciones:** todos los términos tienen el mismo grado $n$; solo brinda una cota global del error (no término a término); agregar un nuevo punto o mejorar la aproximación obliga a **rehacer integralmente todo el cálculo**.
 
 ---
 
@@ -254,7 +254,7 @@ Imponiendo sucesivamente el paso por $A_0, A_1, \dots, A_n$:
 ![Interpolación parabólica progresiva — Figura 7.4 (pág. 9)](../imagenes/u5_progresiva_pag9-09.png)
 
 - **Significado del numerador:** $y_k - P_{k-1}(x_k)$ mide el **error** cometido al aproximar $y_k$ mediante el polinomio de orden $(k-1)$ evaluado en $x_k$ (en la Figura 7.4, las llaves verticales $y_1 - P_0(x_1)$ e $y_2 - P_1(x_2)$ muestran cuánto se desvía cada polinomio previo del siguiente punto).
-- **Control del error:** los numeradores $y_k - P_{k-1}(x_k)$ (y cada término agregado $a_k \prod_{j=0}^{k-1}(x - x_j)$) indican la precisión lograda en el paso anterior, permitiendo decidir si detenerse o agregar otro punto.
+- **Control del error:** los numeradores $y_k - P_{k-1}(x_k)$ indican sucesivamente la magnitud de la precisión lograda en el paso anterior, permitiendo decidir si detenerse o agregar otro punto.
 
 ### ¿En qué se diferencia de Lagrange? ¿Qué ventajas y limitaciones tiene?
 | Aspecto | Fórmula de Lagrange | Interpolación Parabólica Progresiva |
@@ -264,7 +264,7 @@ Imponiendo sucesivamente el paso por $A_0, A_1, \dots, A_n$:
 | **Ampliación de puntos** | Obliga a **rehacer integralmente** el cálculo. | Basta **agregar un término** aprovechando lo ya calculado. |
 
 - **Ventajas:** apta para tablas no equidistantes, cálculo incremental y estimación directa del error en cada paso.
-- **Limitaciones:** requiere evaluar $P_{k-1}(x_k)$ en cada paso para obtener $a_k$; grados muy altos pueden generar oscilaciones entre nodos.
+- **Limitaciones:** requiere evaluar los polinomios previos en cada paso para obtener los nuevos coeficientes $a_k$.
 
 ---
 
@@ -275,7 +275,5 @@ Mientras la interpolación directa busca $y = f(x)$ dado $x$, la **interpolació
 
 $$x = f^{(-1)}(y)$$
 
-*(Requiere que $f$ sea monótona en el intervalo para garantizar unicidad).*
-
 ### ¿Por qué se deben usar fórmulas para valores no equidistantes?
-Aunque $x$ sea equidistante en la tabla original, los valores de $y = f(x)$ en general **no son equidistantes** (salvo en funciones lineales). Al tomar $y$ como variable independiente, la nueva tabla tiene abscisas no equidistantes y exige métodos como **Lagrange** o **Interpolación Parabólica Progresiva**.
+Aunque $x$ sea equidistante en la tabla original, los valores correspondientes de $y = f(x)$ en general **no son equidistantes**. Al tomar $y$ como variable independiente, la nueva tabla tiene abscisas no equidistantes y exige métodos como **Lagrange** o **Interpolación Parabólica Progresiva**.
